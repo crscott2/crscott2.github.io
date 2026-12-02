@@ -1,15 +1,15 @@
 {
   "name": "GSB Buoy #1",
   "source": "https://po.somas.stonybrook.edu/GSB/B1RT.html",
-  "observedEt": "2:00 PM",
-  "observedIso": "2026-12-01T14:00:00-05:00",
-  "ageMin": 21,
-  "windKt": 6.24,
-  "gustKt": 11.9,
-  "windDir": "WNW",
-  "windDeg": 302,
-  "airF": 47.73,
-  "waterF": 47.95,
-  "humidity": 48.5,
-  "fetchedAt": "2026-12-01T14:21:47.951813-05:00"
+  "observedEt": "11:00 AM",
+  "observedIso": "2026-12-02T11:00:00-05:00",
+  "ageMin": 9,
+  "windKt": 3.62,
+  "gustKt": 4.92,
+  "windDir": "SE",
+  "windDeg": 124,
+  "airF": 44.15,
+  "waterF": 46.45,
+  "humidity": 50.6,
+  "fetchedAt": "2026-12-02T11:09:58.111950-05:00"
 }
