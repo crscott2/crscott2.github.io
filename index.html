@@ -65,12 +65,12 @@
     .gust { font-size: 16px; color: var(--cream2); margin-top: 6px; }
     .muted { color: #c9b88a; font-size: 13px; line-height: 1.4; }
     .alert {
-      background: linear-gradient(180deg, #7a1f1f 0%, #4e1010 55%, #3a0c0c 100%);
-      border-color: #ff6b5a;
-      color: #ffe3dc;
-      box-shadow: inset 0 1px 0 rgba(255, 180, 160, 0.22), 0 0 18px rgba(220, 60, 40, 0.18);
+      background: linear-gradient(180deg, #4A1E10 0%, #2C120A 55%, #1E0E0A 100%);
+      border-color: #FF5B19;
+      color: #f3e6c8;
+      box-shadow: inset 0 1px 0 rgba(255,91,25,0.28), 0 0 18px rgba(255,91,25,0.22);
     }
-    .alert .label { color: #ffb4a8; }
+    .alert .label { color: #FF5B19; }
     .alert-item + .alert-item { margin-top: 10px; }
     .alert-item { display: block; }
     .alert-item summary { cursor: pointer; list-style: none; }
@@ -78,13 +78,14 @@
     .alert-event {
       font-family: Oswald, "Arial Narrow", sans-serif;
       font-size: 20px; font-weight: 600; letter-spacing: .03em;
-      color: #fff5f2;
+      color: #FF5B19;
     }
-    .alert-when { margin-top: 2px; font-size: 16px; font-weight: 700; color: #ffd0c4; }
-    .alert-tap { margin-top: 4px; font-size: 12px; letter-spacing: .04em; color: #ffb7a8; }
+    .alert-when { margin-top: 2px; font-size: 16px; font-weight: 700; color: #f3e6c8; }
+    .alert-tap { margin-top: 4px; font-size: 12px; letter-spacing: .04em; color: #FF5B19; }
     .alert-body {
-      margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 140, 120, 0.4);
-      white-space: pre-wrap; font-size: 15px; line-height: 1.45; color: #ffe8e2;
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,91,25,0.45);
+      border-top-color: rgba(255,91,25,0.45);
+      white-space: pre-wrap; font-size: 15px; line-height: 1.45; color: #f3e6c8;
       font-family: "Source Serif 4", Georgia, Palatino, "Times New Roman", serif;
     }
     .marine p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; font-family: "Source Serif 4", Georgia, Palatino, "Times New Roman", serif; color: var(--cream); }
@@ -260,7 +261,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v31</div>
+  <div class="app-version" id="app-version">v32</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
