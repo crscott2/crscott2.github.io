@@ -15,7 +15,7 @@
   <style>
     :root {
       color-scheme: dark;
-      --navy:#0b1c33; --navy2:#12263f; --ink:#1a1408;
+      --navy:#0b1c33; --navy2:#12263f; --ink:#1a2230;
       --cream: #e8edf3;
       --cream2: #8a96a8;
       --brass: #8a96a8;
@@ -71,9 +71,9 @@
     .gust { font-size: 16px; color: #8a96a8; margin-top: 6px; }
     .muted { color: #8a96a8; font-size: 13px; line-height: 1.4; }
     .alert {
-      background: linear-gradient(180deg, #4A1E10 0%, #2C120A 55%, #1E0E0A 100%);
+      background: #4A1E10;
       border-color: #FF5B19;
-      color: #f3e6c8;
+      color: #e8edf3;
       box-shadow: inset 0 1px 0 rgba(255,91,25,0.28), 0 0 18px rgba(255,91,25,0.22);
     }
     .alert .label { color: #FF5B19; }
@@ -86,12 +86,12 @@
       font-size: 20px; font-weight: 600; letter-spacing: .03em;
       color: #FF5B19;
     }
-    .alert-when { margin-top: 2px; font-size: 16px; font-weight: 700; color: #f3e6c8; }
+    .alert-when { margin-top: 2px; font-size: 16px; font-weight: 700; color: #f5f7fa; }
     .alert-tap { margin-top: 4px; font-size: 12px; letter-spacing: .04em; color: #FF5B19; }
     .alert-body {
       margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,91,25,0.45);
       border-top-color: rgba(255,91,25,0.45);
-      white-space: pre-wrap; font-size: 15px; line-height: 1.45; color: #f3e6c8;
+      white-space: pre-wrap; font-size: 15px; line-height: 1.45; color: #e8edf3;
       font-family: Georgia, Palatino, "Times New Roman", serif;
     }
     .marine p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; font-family: Georgia, Palatino, "Times New Roman", serif; color: var(--cream); }
@@ -147,11 +147,11 @@
     .moon {
       position: absolute; top: 8px; right: 10px;
       font-size: 20px; line-height: 1; z-index: 2;
-      filter: drop-shadow(0 0 1px #f3e6c8);
+      filter: drop-shadow(0 0 1px #f5f7fa);
     }
-    .tidechart { background: #f3e6c8; border: 1px solid rgba(0,0,0,.12); border-radius: 4px; padding: 8px 6px 4px; color: var(--ink); }
+    .tidechart { background: #f5f7fa; border: 1px solid rgba(0,0,0,.12); border-radius: 4px; padding: 8px 6px 4px; color: var(--ink); }
     .tidechart svg { width: 100%; height: auto; display: block; }
-    .noaa { font-size: 10px; color: #5a4a2a; text-align: right; margin-top: 2px; }
+    .noaa { font-size: 10px; color: #5a6576; text-align: right; margin-top: 2px; }
     .stoplight-wrap { display: flex; flex-direction: column; align-items: center; margin: 2px 0 16px; }
     /* L2 ultra-minimal matte pill. No brass, no LED dots, no gloss.
        Smooth solid lamps; unlit lamps very dim. Glow stays inside the housing.
@@ -336,7 +336,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v38</div>
+  <div class="app-version" id="app-version">v39</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
@@ -365,15 +365,15 @@
       for (let v = start; v <= vmax + 1e-6; v += step) yTicks.push(Math.round(v * 100) / 100);
       let grid = "";
       yTicks.forEach(v => {
-        grid += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#d7c59a" />`;
-        grid += `<text x="${pad.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#3a2e1a">${v.toFixed(1)}</text>`;
+        grid += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#d5dce5" />`;
+        grid += `<text x="${pad.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#4a5566">${v.toFixed(1)}</text>`;
       });
       const tickSrc = (t.ticks && t.ticks.length) ? t.ticks : [0,4,8,12,16,20,24].map(h => ({ m: h * 60, label: String(h % 24).padStart(2,"0") + ":00" }));
       tickSrc.forEach(tk => {
         const hour = tk.m > 0 && tk.label === "00:00" ? 24 : parseInt(tk.label, 10);
         if (hour % 4 !== 0) return;
-        grid += `<line x1="${x(tk.m)}" x2="${x(tk.m)}" y1="${pad.t}" y2="${H-pad.b}" stroke="#ead9b0" />`;
-        grid += `<text x="${x(tk.m)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#3a2e1a">${tk.label}</text>`;
+        grid += `<line x1="${x(tk.m)}" x2="${x(tk.m)}" y1="${pad.t}" y2="${H-pad.b}" stroke="#e3e8ee" />`;
+        grid += `<text x="${x(tk.m)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#4a5566">${tk.label}</text>`;
       });
       const nowM = Math.max(0, Math.min(spanM, t.nowMin ?? 0));
       let extrema = "";
@@ -381,19 +381,19 @@
         if (!e || e.m == null || e.m < 0 || e.m > spanM) return;
         const m = e.m;
         extrema += `<rect x="${x(m)-3}" y="${y(e.ft)-3}" width="6" height="6" fill="#1f4e79" />`;
-        extrema += `<text x="${x(m)}" y="${y(e.ft)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1408">${e.ft.toFixed(2)}</text>`;
+        extrema += `<text x="${x(m)}" y="${y(e.ft)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2230">${e.ft.toFixed(2)}</text>`;
       });
       const moon = t.moon || {};
       return `<div class="tidechart">
         ${moon.symbol ? `<span class="moon" title="${moon.name || "Moon"}">${moon.symbol}</span>` : ""}
         <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect width="${W}" height="${H}" fill="#f3e6c8"/>
+          <rect width="${W}" height="${H}" fill="#f5f7fa"/>
           ${grid}
           <path d="${d}" fill="none" stroke="#1f4e79" stroke-width="2.4"/>
           <line x1="${x(nowM)}" x2="${x(nowM)}" y1="${pad.t}" y2="${H-pad.b}" stroke="#2e6b45" stroke-width="2"/>
           <text transform="translate(${x(nowM)+12},${(pad.t+H-pad.b)/2}) rotate(-90)" font-size="11" fill="#2e6b45" text-anchor="middle">Current Time</text>
           ${extrema}
-          <text x="${pad.l}" y="14" font-size="11" fill="#3a2e1a">Height in feet (MLLW)</text>
+          <text x="${pad.l}" y="14" font-size="11" fill="#4a5566">Height in feet (MLLW)</text>
         </svg>
         <div class="noaa">NOAA/NOS/CO-OPS · Patchogue 8514322</div>
       </div>`;
