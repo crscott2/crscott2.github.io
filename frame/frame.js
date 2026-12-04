@@ -129,7 +129,7 @@
     [["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(function (c) {
       var a = c[1] * Math.PI / 180, rr = R - 34;
       s += '<text x="' + (cx + Math.sin(a) * rr).toFixed(1) + '" y="' + (cy - Math.cos(a) * rr + 9).toFixed(1) +
-        '" text-anchor="middle" font-size="26" font-weight="600" fill="var(--brass)" font-family="Oswald, Arial Narrow, sans-serif">' + c[0] + "</text>";
+        '" text-anchor="middle" font-size="26" font-weight="600" fill="var(--brass)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, 'Segoe UI', Roboto, Arial, sans-serif">' + c[0] + "</text>";
     });
     if (fromDeg != null && !isNaN(fromDeg)) {
       // Arrow shows where the wind is blowing TO (tail on the "from" side of the ring).
@@ -214,7 +214,7 @@
     var ny = Math.min(h - pad.b - 8, Math.max(pad.t + 14, y(best.v) + 6));
     s += '<text x="' + (x(nowM) + (left ? -16 : 16)).toFixed(1) + '" y="' + ny.toFixed(1) + '" text-anchor="' + (left ? "end" : "start") +
       '" font-size="18" font-weight="600" fill="var(--now)">NOW ' + best.v.toFixed(1) + " ft</text>";
-    return '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" font-family="Oswald, Arial Narrow, sans-serif">' + s + "</svg>";
+    return '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, 'Segoe UI', Roboto, Arial, sans-serif">' + s + "</svg>";
   }
 
   /* ---------- render ---------- */

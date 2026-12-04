@@ -10,9 +10,6 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180-v9.png" />
   <link rel="apple-touch-icon" href="icon-180-v9.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap" rel="stylesheet">
   <title>GSB</title>
   <meta name="gsb-build" content="21" />
   <style>
@@ -22,7 +19,7 @@
       margin: 0;
       background: radial-gradient(1200px 600px at 50% -10%, #163153 0%, var(--navy) 55%);
       color: var(--cream);
-      font-family: "Source Serif 4", Palatino, Georgia, "Times New Roman", serif;
+      font-family: Palatino, Georgia, "Times New Roman", serif;
     }
     body { min-height: 100dvh; padding: calc(28px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom)); }
     header.app-header {
@@ -32,7 +29,7 @@
       border-bottom: 1px solid var(--brass-dk);
     }
     h1 {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 26px; font-weight: 700; letter-spacing: .14em;
       text-transform: uppercase; color: var(--cream); margin: 0 0 8px;
       text-shadow: 0 1px 0 #000;
@@ -53,15 +50,15 @@
       margin-bottom: 14px;
     }
     .label {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
       color: var(--brass); margin-bottom: 12px;
     }
-    .big { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #fff8e8; }
+    .big { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #fff8e8; }
     .unit { font-size: 22px; font-weight: 600; color: var(--cream2); }
     .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; }
     .sub { color: var(--cream); font-size: 17px; margin-top: 10px; line-height: 1.35; }
-    .wind-dir { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 36px; font-weight: 700; letter-spacing: .06em; line-height: 1; color: #fff8e8; text-transform: uppercase; }
+    .wind-dir { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 36px; font-weight: 700; letter-spacing: .06em; line-height: 1; color: #fff8e8; text-transform: uppercase; }
     .gust { font-size: 16px; color: var(--cream2); margin-top: 6px; }
     .muted { color: #c9b88a; font-size: 13px; line-height: 1.4; }
     .alert {
@@ -76,7 +73,7 @@
     .alert-item summary { cursor: pointer; list-style: none; }
     .alert-item summary::-webkit-details-marker { display: none; }
     .alert-event {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 20px; font-weight: 600; letter-spacing: .03em;
       color: #FF5B19;
     }
@@ -86,11 +83,11 @@
       margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,91,25,0.45);
       border-top-color: rgba(255,91,25,0.45);
       white-space: pre-wrap; font-size: 15px; line-height: 1.45; color: #f3e6c8;
-      font-family: "Source Serif 4", Georgia, Palatino, "Times New Roman", serif;
+      font-family: Georgia, Palatino, "Times New Roman", serif;
     }
-    .marine p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; font-family: "Source Serif 4", Georgia, Palatino, "Times New Roman", serif; color: var(--cream); }
+    .marine p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; font-family: Georgia, Palatino, "Times New Roman", serif; color: var(--cream); }
     .marine p:last-of-type { margin-bottom: 10px; }
-    .pname { color: var(--brass); font-weight: 700; font-family: Oswald, "Arial Narrow", sans-serif; letter-spacing: .06em; }
+    .pname { color: var(--brass); font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .06em; }
     img.radar {
       width: 100%; border-radius: 6px; background: #000; display: block;
       border: 1px solid var(--brass);
@@ -105,7 +102,7 @@
       padding: 12px 18px;
       font-size: 16px;
       font-weight: 700;
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       letter-spacing: .08em;
       text-transform: uppercase;
       flex: 1;
@@ -126,13 +123,13 @@
     .hint {
       font-size: 11px; color: #9a8a62; line-height: 1.35;
       margin-top: 14px; text-align: center;
-      font-family: "Source Serif 4", Georgia, Palatino, "Times New Roman", serif;
+      font-family: Georgia, Palatino, "Times New Roman", serif;
       opacity: .85;
     }
     .err { color: #ffb4a8; font-size: 13px; }
     .stale { color: #ffd36a; font-weight: 700; }
     .age { margin-top: 12px; font-size: 14px; }
-    .flow { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: .04em; }
+    .flow { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: .04em; }
     .flow.with { color: #8fe0a8; }
     .flow.against { color: #ffb087; }
     .flow.cross { color: #ffd36a; }
@@ -256,7 +253,7 @@
     .stoplight.on-yellow .lamp.yellow::after,
     .stoplight.on-green .lamp.green::after { opacity:.70; }
     .stoplight-factors {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; font-weight: 500; letter-spacing: .08em;
       color: var(--cream2); text-align: center;
       margin-top: 10px; line-height: 1.4; max-width: 22rem;
@@ -266,7 +263,7 @@
     .buoy-speed { display: flex; flex-direction: row; align-items: baseline; gap: 8px; }
     .buoy-speed .big { font-size: 92px; color: #fff8e8; }
     .buoy-speed .unit {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 28px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
       color: var(--brass); margin-top: 0;
     }
@@ -279,12 +276,12 @@
     }
     .buoy-cell { text-align: center; }
     .buoy-k {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
       color: var(--brass); margin-bottom: 6px;
     }
     .buoy-v {
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 30px; font-weight: 700; color: #fff8e8; line-height: 1.1;
     }
     .card.buoy .age { padding-top: 10px; width: 100%; }
@@ -348,7 +345,7 @@
       padding: 0;
       font-size: 10px;
       letter-spacing: .08em;
-      font-family: Oswald, "Arial Narrow", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       color: rgba(243, 230, 200, 0.38);
       pointer-events: none;
       user-select: none;
@@ -364,7 +361,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v35</div>
+  <div class="app-version" id="app-version">v36</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
