@@ -1,4 +1,4 @@
-const CACHE = "gsb-v36";
+const CACHE = "gsb-v37";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then(() => self.skipWaiting()));
 });

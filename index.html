@@ -259,32 +259,57 @@
       margin-top: 10px; line-height: 1.4; max-width: 22rem;
     }
 
-    .buoy-hero { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 2px 0 12px; }
-    .buoy-speed { display: flex; flex-direction: row; align-items: baseline; gap: 8px; }
-    .buoy-speed .big { font-size: 92px; color: #fff8e8; }
+    .card.buoy { padding: 14px 17px 12px; }
+    .card.buoy .label { margin-bottom: 8px; }
+    .buoy-hero { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 0 0 8px; }
+    .buoy-speed { display: flex; flex-direction: row; align-items: baseline; gap: 8px; flex: 0 0 auto; }
+    .buoy-speed .big { font-size: 100px; line-height: 1; color: #fff8e8; }
     .buoy-speed .unit {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 28px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
       color: var(--brass); margin-top: 0;
     }
-    .buoy-dir { text-align: right; }
-    .buoy-dir .wind-dir { font-size: 58px; text-align: right; }
+    .buoy-dir { flex: 1 1 auto; min-width: 0; text-align: right; container-type: inline-size; }
+    .buoy-dir .wind-dir {
+      font-size: min(100px, 125cqw);
+      line-height: 1;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .buoy-dir .wind-dir[data-dir-len="2"] { font-size: min(100px, 51cqw); }
+    .buoy-dir .wind-dir[data-dir-len="3"] { font-size: min(100px, 30.5cqw); }
     .buoy-dir .gust { margin-top: 8px; font-size: 18px; color: var(--cream2); }
+    .card.buoy .wind-src { margin: -2px 0 8px; }
     .buoy-grid {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
-      border-top: 1px solid var(--brass-dk); padding-top: 12px; margin-top: 0;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+      border-top: 1px solid var(--brass-dk); padding-top: 8px; margin-top: 0;
     }
     .buoy-cell { text-align: center; }
     .buoy-k {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--brass); margin-bottom: 6px;
+      color: var(--brass); margin-bottom: 4px;
     }
     .buoy-v {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 30px; font-weight: 700; color: #fff8e8; line-height: 1.1;
     }
-    .card.buoy .age { padding-top: 10px; width: 100%; }
+    .card.buoy .buoy-cell:last-child .buoy-v:not(.gust-none) {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+    .card.buoy .buoy-cell:last-child .buoy-v .unit {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--brass);
+      line-height: 1;
+    }
+    .card.buoy .age { padding-top: 8px; width: 100%; }
     .card.drift { position: relative; }
     .card.drift .label,
     .card.drift .flow { padding-right: 108px; }
@@ -332,7 +357,7 @@
     .card.buoy.wind-airport .buoy-speed .big { color: #dbeeff; }
     .buoy-v.gust-none {
       font-size: 13px; font-weight: 500; letter-spacing: .01em; line-height: 1.2;
-      color: var(--cream2); padding-top: 6px;
+      color: var(--cream2); padding-top: 4px;
     }
 
     .app-version {
@@ -361,7 +386,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v36</div>
+  <div class="app-version" id="app-version">v37</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
@@ -524,8 +549,10 @@
         const gustMph = b.gustMph != null ? b.gustMph : (b.gustKt != null ? kt(b.gustKt * 1.15078) : null);
         const windMphDisp = b.windMph != null ? b.windMph : kt(b.windKt != null ? b.windKt * 1.15078 : null);
         const wb = b.windBackup;
-        const gustShown = gustMph != null ? String(gustMph) : (wb ? "no gusts reported" : "—");
+        const gustInner = gustMph != null ? `${esc(String(gustMph))}<span class="unit">mph</span>` : esc(wb ? "no gusts reported" : "—");
         const gustCls = gustMph == null && wb ? "buoy-v gust-none" : "buoy-v";
+        const dir = b.windDir || "—";
+        const dirLen = Math.max(1, (dir.match(/[A-Za-z]/g) || []).length);
         const windSrc = wb
           ? `<div class="wind-src ${wb.kind}">Wind: ${esc(wb.label)}${wb.note ? " (" + esc(wb.note) + ")" : ""}${b.buoyWind && b.buoyWind.observedEt ? " · buoy wind is stale" : ""}</div>`
           : "";
@@ -540,14 +567,14 @@
               <div class="unit">mph</div>
             </div>
             <div class="buoy-dir">
-              <div class="wind-dir">${b.windDir || "—"}</div>
+              <div class="wind-dir" data-dir-len="${dirLen}">${esc(dir)}</div>
             </div>
           </div>
           ${windSrc}
           <div class="buoy-grid">
             <div class="buoy-cell"><div class="buoy-k">Air</div><div class="buoy-v">${f(b.airF)}°</div></div>
             <div class="buoy-cell"><div class="buoy-k">Water</div><div class="buoy-v">${f(b.waterF)}°</div>${b.waterAsOf ? `<div class="muted">as of ${esc(b.waterAsOf)}</div>` : ""}</div>
-            <div class="buoy-cell"><div class="buoy-k">Gust</div><div class="${gustCls}">${esc(gustShown)}</div></div>
+            <div class="buoy-cell"><div class="buoy-k">Gust</div><div class="${gustCls}">${gustInner}</div></div>
           </div>
           <div class="age">
             <div class="muted ${stale ? "stale" : ""}">${stale ? "STALE · " : ""}${wb ? "Air/water: " : ""}${obsLine}</div>
