@@ -6,18 +6,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GSB" />
-  <meta name="theme-color" content="#0b1c33" />
+  <meta name="theme-color" content="#15181d" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180-v9.png" />
   <link rel="apple-touch-icon" href="icon-180-v9.png" />
   <title>GSB</title>
   <meta name="gsb-build" content="21" />
   <style>
-    :root { color-scheme: dark; --navy:#0b1c33; --navy2:#12263f; --cream:#f3e6c8; --cream2:#e8d5a8; --brass:#c4a35a; --brass-dk:#8a6a2f; --ink:#1a1408; }
+    :root {
+      color-scheme: dark;
+      --navy:#0b1c33; --navy2:#12263f; --ink:#1a1408;
+      --cream: #e8edf3;
+      --cream2: #8a96a8;
+      --brass: #8a96a8;
+      --brass-dk: rgba(255,255,255,.10);
+      --label: #8a96a8;
+      --value: #f5f7fa;
+    }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
-      background: radial-gradient(1200px 600px at 50% -10%, #163153 0%, var(--navy) 55%);
+      background: radial-gradient(1200px 600px at 50% -10%, #1c2026 0%, #15181d 60%);
       color: var(--cream);
       font-family: Palatino, Georgia, "Times New Roman", serif;
     }
@@ -26,41 +35,41 @@
       text-align: center;
       margin: 0 0 16px;
       padding: 0 4px 12px;
-      border-bottom: 1px solid var(--brass-dk);
+      border-bottom: 1px solid rgba(255,255,255,.10);
     }
     h1 {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 26px; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--cream); margin: 0 0 8px;
-      text-shadow: 0 1px 0 #000;
+      text-transform: uppercase; color: #f5f7fa; margin: 0 0 8px;
+      text-shadow: 0 1px 0 rgba(0,0,0,.55);
     }
     .place {
-      font-size: 13px; color: var(--cream2); margin: 0;
+      font-size: 13px; color: #8a96a8; margin: 0;
       letter-spacing: .08em;
       display: inline-block;
       padding-top: 6px;
-      border-top: 1px solid var(--brass);
+      border-top: 1px solid rgba(255,255,255,.14);
     }
     .card {
-      background: linear-gradient(180deg, #152a48 0%, var(--navy2) 100%);
-      border: 2px solid var(--brass);
+      background: linear-gradient(180deg, #152a48 0%, #12263f 100%);
+      border: 1px solid rgba(255,255,255,.08);
       border-radius: 8px;
-      box-shadow: inset 0 0 0 1px rgba(196,163,90,.45), 0 6px 14px rgba(0,0,0,.35);
+      box-shadow: 0 8px 22px rgba(0,0,0,.32);
       padding: 16px 17px 14px;
       margin-bottom: 14px;
     }
     .label {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--brass); margin-bottom: 12px;
+      color: #8a96a8; margin-bottom: 12px;
     }
-    .big { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #fff8e8; }
-    .unit { font-size: 22px; font-weight: 600; color: var(--cream2); }
+    .big { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: .02em; color: #f5f7fa; }
+    .unit { font-size: 22px; font-weight: 600; color: #8a96a8; }
     .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; }
-    .sub { color: var(--cream); font-size: 17px; margin-top: 10px; line-height: 1.35; }
-    .wind-dir { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 36px; font-weight: 700; letter-spacing: .06em; line-height: 1; color: #fff8e8; text-transform: uppercase; }
-    .gust { font-size: 16px; color: var(--cream2); margin-top: 6px; }
-    .muted { color: #c9b88a; font-size: 13px; line-height: 1.4; }
+    .sub { color: #d8dee6; font-size: 17px; margin-top: 10px; line-height: 1.35; }
+    .wind-dir { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 36px; font-weight: 700; letter-spacing: .06em; line-height: 1; color: #f5f7fa; text-transform: uppercase; }
+    .gust { font-size: 16px; color: #8a96a8; margin-top: 6px; }
+    .muted { color: #8a96a8; font-size: 13px; line-height: 1.4; }
     .alert {
       background: linear-gradient(180deg, #4A1E10 0%, #2C120A 55%, #1E0E0A 100%);
       border-color: #FF5B19;
@@ -87,17 +96,17 @@
     }
     .marine p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; font-family: Georgia, Palatino, "Times New Roman", serif; color: var(--cream); }
     .marine p:last-of-type { margin-bottom: 10px; }
-    .pname { color: var(--brass); font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .06em; }
+    .pname { color: #a8b4c0; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .06em; }
     img.radar {
       width: 100%; border-radius: 6px; background: #000; display: block;
-      border: 1px solid var(--brass);
-      box-shadow: inset 0 0 0 1px rgba(196,163,90,.25);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: none;
     }
     button {
       appearance: none;
-      background: linear-gradient(#d6b56a, #9a7533);
-      color: var(--ink);
-      border: 1px solid #6e5420;
+      background: #2a3545;
+      color: #f5f7fa;
+      border: 1px solid rgba(255,255,255,.12);
       border-radius: 6px;
       padding: 12px 18px;
       font-size: 16px;
@@ -116,12 +125,12 @@
       font-size: 14px;
       letter-spacing: .1em;
       background: transparent;
-      color: var(--cream2);
-      border: 1px solid var(--brass-dk);
+      color: #c5cdd6;
+      border: 1px solid rgba(255,255,255,.14);
       flex: 1;
     }
     .hint {
-      font-size: 11px; color: #9a8a62; line-height: 1.35;
+      font-size: 11px; color: #7b8798; line-height: 1.35;
       margin-top: 14px; text-align: center;
       font-family: Georgia, Palatino, "Times New Roman", serif;
       opacity: .85;
@@ -140,122 +149,66 @@
       font-size: 20px; line-height: 1; z-index: 2;
       filter: drop-shadow(0 0 1px #f3e6c8);
     }
-    .tidechart { background: #f3e6c8; border: 1px solid var(--brass-dk); border-radius: 4px; padding: 8px 6px 4px; color: var(--ink); }
+    .tidechart { background: #f3e6c8; border: 1px solid rgba(0,0,0,.12); border-radius: 4px; padding: 8px 6px 4px; color: var(--ink); }
     .tidechart svg { width: 100%; height: auto; display: block; }
     .noaa { font-size: 10px; color: #5a4a2a; text-align: right; margin-top: 2px; }
     .stoplight-wrap { display: flex; flex-direction: column; align-items: center; margin: 2px 0 16px; }
-    /* GSB lights — glossy near-black pill, thin brass rim, tight in-housing lamp glow.
-       Colors: red #FF1A3C, amber #FFD000, green #1EFF3C (highlight #7DFF8A).
-       Lit lamp breathes gently; disabled under prefers-reduced-motion.
-       overflow:hidden clips the glow so none leaves the housing. */
-    .stoplight .lamp.red    { --hi:#FF4A5C; --c:#FF1A3C; --dk:#B80022; --rgb:255,26,60; --core:.07; }
-    .stoplight .lamp.yellow { --hi:#FFE45C; --c:#FFD000; --dk:#C49000; --rgb:255,208,0; --core:.05; }
-    .stoplight .lamp.green  { --hi:#7DFF8A; --c:#1EFF3C; --dk:#0C9A20; --rgb:30,255,60; --core:.07; }
+    /* L2 ultra-minimal matte pill. No brass, no LED dots, no gloss.
+       Smooth solid lamps; unlit lamps very dim. Glow stays inside the housing.
+       Colors: red #FF1A3C, amber #FFD000, green #1EFF3C. */
+    .stoplight .lamp.red    { --hi:#FF4A5C; --c:#FF1A3C; --dk:#B80022; --rgb:255,26,60; }
+    .stoplight .lamp.yellow { --hi:#FFE45C; --c:#FFD000; --dk:#C49000; --rgb:255,208,0; }
+    .stoplight .lamp.green  { --hi:#7DFF8A; --c:#1EFF3C; --dk:#0C9A20; --rgb:30,255,60; }
     .stoplight.on-red    { --gx:19%; --gc:255,26,60; }
     .stoplight.on-yellow { --gx:50%; --gc:255,208,0; }
     .stoplight.on-green  { --gx:81%; --gc:30,255,60; }
 
     @keyframes gsbLedBreath {
       0%,100% { filter:brightness(1); }
-      50%     { filter:brightness(1.22) saturate(1.10); }
+      50%     { filter:brightness(1.16) saturate(1.06); }
     }
 
     .stoplight {
       display: flex;
       flex-direction: row;
       align-items: center;
-      --d:52px; --dot:5px;
+      --d:52px;
       position:relative; gap:32px; padding:14px 29px;
-      border:1.5px solid transparent; border-radius:999px;
+      border:0; border-radius:999px;
       overflow:hidden;
-      background:
-        linear-gradient(180deg,#1C1C1F 0%,#151517 28%,#0E0E10 62%,#0A0A0B 100%) padding-box,
-        linear-gradient(180deg,#f1dc9e 0%,#c4a35a 50%,#7a5d27 100%) border-box;
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.16), inset 0 -10px 16px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.55),
-        0 4px 10px rgba(0,0,0,.45);
+      background: linear-gradient(180deg, #1c1c1c 0%, #181818 48%, #141414 100%);
+      box-shadow: none;
+      filter:
+        drop-shadow(0 8px 14px rgba(0,0,0,.48))
+        drop-shadow(0 2px 4px rgba(0,0,0,.36));
     }
-    /* glass gloss across the top — kept subtle so the housing stays black */
-    .stoplight::before {
-      content:""; position:absolute; left:16px; right:16px; top:2px; height:42%; pointer-events:none;
-      border-radius:999px;
-      background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 50%,rgba(255,255,255,0) 100%);
-      z-index:2;
-    }
+    .stoplight::before { display:none; }
     .stoplight::after { display:none; }
 
-    /* unlit: slightly darker tinted glass so the lit lamp pops harder */
     .stoplight .lamp {
       position:relative; z-index:1; width:var(--d); height:var(--d); border-radius:50%; opacity:1;
       background:
-        radial-gradient(circle at 50% 40%, rgba(var(--rgb),.10), rgba(var(--rgb),.03) 100%),
-        #08080A;
-      /* recessed well: dark cavity, bevel ring, top inset shadow, bottom lip catch */
-      box-shadow:
-        inset 0 5px 10px rgba(0,0,0,.92), inset 0 -1px 3px rgba(255,255,255,.12),
-        0 0 0 2px #030304, 0 0 0 4px #25252A, 0 0 0 6px #0A0A0B,
-        0 -3px 6px 6px rgba(0,0,0,.82), 0 2px 1px 6px rgba(255,255,255,.18);
+        radial-gradient(circle at 50% 46%, rgba(var(--rgb),.10) 0%, rgba(var(--rgb),.03) 45%, #121212 100%);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.45);
     }
-    /* LED dot matrix (staggered): the mask carves the lens into dots */
-    .stoplight .lamp::before {
-      content:""; position:absolute; inset:0; border-radius:50%;
-      background:rgba(var(--rgb),.20);
-      -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38));
-      -webkit-mask-size:var(--dot) var(--dot); -webkit-mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
-              mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38));
-              mask-size:var(--dot) var(--dot); mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
-    }
-    /* specular crescent */
-    .stoplight .lamp::after {
-      content:""; position:absolute; z-index:3; pointer-events:none;
-      left:13%; right:13%; top:4%; height:38%;
-      border-radius:50% 50% 50% 50% / 75% 75% 25% 25%;
-      background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 100%);
-      opacity:.4;
-    }
+    .stoplight .lamp::before { display:none; content:none; }
+    .stoplight .lamp::after { display:none; content:none; }
 
-    /* lit: hotter per-dot cores + denser fill + stronger bloom */
     .stoplight.on-red .lamp.red,
     .stoplight.on-yellow .lamp.yellow,
     .stoplight.on-green .lamp.green {
       background:
-        radial-gradient(circle at 50% 50%, rgba(var(--rgb),.55) 0%, rgba(var(--rgb),.32) 50%, rgba(var(--rgb),.14) 82%, rgba(var(--rgb),.06) 100%),
-        #0b1420;
+        radial-gradient(circle at 50% 40%, var(--hi) 0 10%, var(--c) 48%, var(--dk) 100%);
       box-shadow:
-        inset 0 3px 6px rgba(0,0,0,.40), inset 0 0 10px rgba(var(--rgb),.35),
-        0 0 0 2px #030304, 0 0 0 4px #25252A, 0 0 0 6px #0A0A0B,
-        0 -3px 6px 6px rgba(0,0,0,.70), 0 2px 1px 6px rgba(255,255,255,.14),
-        0 0 7px 2px rgba(var(--rgb),.90), 0 0 16px 5px rgba(var(--rgb),.48);
+        inset 0 1px 2px rgba(255,255,255,.12),
+        inset 0 -2px 4px rgba(0,0,0,.22),
+        0 0 6px 1px rgba(var(--rgb),.88), 0 0 14px 4px rgba(var(--rgb),.40);
       animation:gsbLedBreath 3.2s ease-in-out infinite;
     }
-    .stoplight.on-red .lamp.red::before,
-    .stoplight.on-yellow .lamp.yellow::before,
-    .stoplight.on-green .lamp.green::before {
-      /* each LED: tiny white-hot core, then highlight, then saturated color for most of the bead.
-         Percent stops are relative to the --dot tile, so they scale on the mini light.
-         Mask shows ~33% of the tile as a bead; keep the white core to ~8% of the tile. */
-      background:
-        radial-gradient(circle at 50% 50%, #fff 0 8%, var(--hi) 16%, var(--c) 28%, transparent 42%) 0 0 / var(--dot) var(--dot),
-        radial-gradient(circle at 50% 50%, #fff 0 8%, var(--hi) 16%, var(--c) 28%, transparent 42%) calc(var(--dot)/2) calc(var(--dot)/2) / var(--dot) var(--dot),
-        radial-gradient(circle at 50% 46%, var(--hi) 0%, var(--c) 32%, var(--c) 68%, var(--dk) 120%);
-      -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40));
-      -webkit-mask-size:var(--dot) var(--dot); -webkit-mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
-              mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40));
-              mask-size:var(--dot) var(--dot); mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
-    }
-    .stoplight.on-yellow .lamp.yellow::before {
-      background:
-        radial-gradient(circle at 50% 50%, #fff8d0 0 6%, var(--hi) 14%, var(--c) 28%, transparent 42%) 0 0 / var(--dot) var(--dot),
-        radial-gradient(circle at 50% 50%, #fff8d0 0 6%, var(--hi) 14%, var(--c) 28%, transparent 42%) calc(var(--dot)/2) calc(var(--dot)/2) / var(--dot) var(--dot),
-        radial-gradient(circle at 50% 46%, var(--hi) 0%, var(--c) 28%, var(--c) 70%, var(--dk) 120%);
-    }
-    .stoplight.on-red .lamp.red::after,
-    .stoplight.on-yellow .lamp.yellow::after,
-    .stoplight.on-green .lamp.green::after { opacity:.70; }
     .stoplight-factors {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; font-weight: 500; letter-spacing: .08em;
-      color: var(--cream2); text-align: center;
+      color: #8a96a8; text-align: center;
       margin-top: 10px; line-height: 1.4; max-width: 22rem;
     }
 
@@ -263,11 +216,11 @@
     .card.buoy .label { margin-bottom: 8px; }
     .buoy-hero { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 0 0 8px; }
     .buoy-speed { display: flex; flex-direction: row; align-items: baseline; gap: 8px; flex: 0 0 auto; }
-    .buoy-speed .big { font-size: 100px; line-height: 1; color: #fff8e8; }
+    .buoy-speed .big { font-size: 100px; line-height: 1; color: #f5f7fa; }
     .buoy-speed .unit {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 28px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--brass); margin-top: 0;
+      color: #8a96a8; margin-top: 0;
     }
     .buoy-dir { flex: 1 1 auto; min-width: 0; text-align: right; container-type: inline-size; }
     .buoy-dir .wind-dir {
@@ -278,21 +231,21 @@
     }
     .buoy-dir .wind-dir[data-dir-len="2"] { font-size: min(100px, 51cqw); }
     .buoy-dir .wind-dir[data-dir-len="3"] { font-size: min(100px, 30.5cqw); }
-    .buoy-dir .gust { margin-top: 8px; font-size: 18px; color: var(--cream2); }
+    .buoy-dir .gust { margin-top: 8px; font-size: 18px; color: #8a96a8; }
     .card.buoy .wind-src { margin: -2px 0 8px; }
     .buoy-grid {
       display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
-      border-top: 1px solid var(--brass-dk); padding-top: 8px; margin-top: 0;
+      border-top: 1px solid rgba(255,255,255,.10); padding-top: 8px; margin-top: 0;
     }
     .buoy-cell { text-align: center; }
     .buoy-k {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--brass); margin-bottom: 4px;
+      color: #8a96a8; margin-bottom: 4px;
     }
     .buoy-v {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 30px; font-weight: 700; color: #fff8e8; line-height: 1.1;
+      font-size: 30px; font-weight: 700; color: #f5f7fa; line-height: 1.1;
     }
     .card.buoy .buoy-cell:last-child .buoy-v:not(.gust-none) {
       display: flex;
@@ -306,58 +259,55 @@
       font-weight: 600;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--brass);
+      color: #8a96a8;
       line-height: 1;
     }
     .card.buoy .age { padding-top: 8px; width: 100%; }
     .card.drift { position: relative; }
     .card.drift .label,
     .card.drift .flow { padding-right: 108px; }
-    .card.drift .sub { margin-top: 8px; font-size: 16px; color: var(--cream); }
+    .card.drift .sub { margin-top: 8px; font-size: 16px; color: #d8dee6; }
     .card.drift .muted { margin-top: 6px; }
     .drift-light.stoplight {
       display: flex;
       flex-direction: row;
       align-items: center;
-      --d:15px; --dot:2.6px;
+      --d:15px;
       position:absolute; top:10px; right:12px; z-index:2;
-      gap:10px; padding:5px 9px; border-width:1px; border-radius:999px;
+      gap:10px; padding:5px 9px; border:0; border-radius:999px;
       overflow:hidden;
-      background:
-        linear-gradient(180deg,#1C1C1F 0%,#151517 36%,#0A0A0B 100%) padding-box,
-        linear-gradient(180deg,#f1dc9e 0%,#c4a35a 50%,#7a5d27 100%) border-box;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -3px 5px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.45);
+      background: linear-gradient(180deg, #1c1c1c 0%, #161616 55%, #141414 100%);
+      box-shadow: none;
+      filter:
+        drop-shadow(0 3px 6px rgba(0,0,0,.45))
+        drop-shadow(0 1px 2px rgba(0,0,0,.35));
     }
-    .drift-light.stoplight::before { left:7px; right:7px; top:1px; height:42%; }
+    .drift-light.stoplight::before { display:none; }
     .drift-light.stoplight .lamp {
-      box-shadow:
-        inset 0 2px 3px rgba(0,0,0,.88), inset 0 -0.5px 1px rgba(255,255,255,.10),
-        0 0 0 1px #030304, 0 0 0 2.25px #25252A, 0 0 0 3.5px #0A0A0B,
-        0 -1px 3px 3.5px rgba(0,0,0,.80), 0 1px 1px 3.5px rgba(255,255,255,.16);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.45);
     }
-    .drift-light.stoplight .lamp::after { display:none; }
+    .drift-light.stoplight .lamp::before,
+    .drift-light.stoplight .lamp::after { display:none; content:none; }
     .drift-light.stoplight.on-red .lamp.red,
     .drift-light.stoplight.on-yellow .lamp.yellow,
     .drift-light.stoplight.on-green .lamp.green {
       box-shadow:
-        inset 0 1px 2px rgba(0,0,0,.35),
-        0 0 0 1px #030304, 0 0 0 2.25px #25252A, 0 0 0 3.5px #0A0A0B,
-        0 -1px 3px 3.5px rgba(0,0,0,.70), 0 1px 1px 3.5px rgba(255,255,255,.14),
-        0 0 4px 1px rgba(var(--rgb),.90), 0 0 8px 2px rgba(var(--rgb),.45);
+        inset 0 1px 1px rgba(255,255,255,.16),
+        0 0 4px 1px rgba(var(--rgb),.88), 0 0 8px 2px rgba(var(--rgb),.38);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .stoplight .lamp { animation:none !important; }
     }
 
-    .wind-src { margin: -4px 0 12px; font-size: 14px; line-height: 1.35; color: var(--cream2); }
+    .wind-src { margin: -4px 0 12px; font-size: 14px; line-height: 1.35; color: #8a96a8; }
     .wind-src.airport { color: #9fd3ff; }
     .wind-src.model { color: #d8b4fe; font-style: italic; }
     .card.buoy.wind-model .buoy-speed .big, .card.buoy.wind-model .wind-dir { color: #e9d5ff; }
     .card.buoy.wind-airport .buoy-speed .big { color: #dbeeff; }
     .buoy-v.gust-none {
       font-size: 13px; font-weight: 500; letter-spacing: .01em; line-height: 1.2;
-      color: var(--cream2); padding-top: 4px;
+      color: #8a96a8; padding-top: 4px;
     }
 
     .app-version {
@@ -371,7 +321,7 @@
       font-size: 10px;
       letter-spacing: .08em;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-      color: rgba(243, 230, 200, 0.38);
+      color: rgba(138,150,168,.55);
       pointer-events: none;
       user-select: none;
       text-align: center;
@@ -386,7 +336,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v37</div>
+  <div class="app-version" id="app-version">v38</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
