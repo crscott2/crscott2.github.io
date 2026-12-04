@@ -147,25 +147,114 @@
     .tidechart svg { width: 100%; height: auto; display: block; }
     .noaa { font-size: 10px; color: #5a4a2a; text-align: right; margin-top: 2px; }
     .stoplight-wrap { display: flex; flex-direction: column; align-items: center; margin: 2px 0 16px; }
+    /* GSB lights — glossy near-black pill, thin brass rim, tight in-housing lamp glow.
+       Colors: red #FF1A3C, amber #FFD000, green #1EFF3C (highlight #7DFF8A).
+       Lit lamp breathes gently; disabled under prefers-reduced-motion.
+       overflow:hidden clips the glow so none leaves the housing. */
+    .stoplight .lamp.red    { --hi:#FF4A5C; --c:#FF1A3C; --dk:#B80022; --rgb:255,26,60; --core:.07; }
+    .stoplight .lamp.yellow { --hi:#FFE45C; --c:#FFD000; --dk:#C49000; --rgb:255,208,0; --core:.05; }
+    .stoplight .lamp.green  { --hi:#7DFF8A; --c:#1EFF3C; --dk:#0C9A20; --rgb:30,255,60; --core:.07; }
+    .stoplight.on-red    { --gx:19%; --gc:255,26,60; }
+    .stoplight.on-yellow { --gx:50%; --gc:255,208,0; }
+    .stoplight.on-green  { --gx:81%; --gc:30,255,60; }
+
+    @keyframes gsbLedBreath {
+      0%,100% { filter:brightness(1); }
+      50%     { filter:brightness(1.22) saturate(1.10); }
+    }
+
     .stoplight {
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: linear-gradient(180deg, #4a3a22 0%, #1c140c 55%, #0e0b07 100%);
-      border: 3px solid var(--brass);
-      border-radius: 10px;
-      box-shadow: inset 0 1px 0 #d6b56a, inset 0 -8px 14px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.4);
+      --d:52px; --dot:5px;
+      position:relative; gap:32px; padding:14px 29px;
+      border:1.5px solid transparent; border-radius:999px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg,#1C1C1F 0%,#151517 28%,#0E0E10 62%,#0A0A0B 100%) padding-box,
+        linear-gradient(180deg,#f1dc9e 0%,#c4a35a 50%,#7a5d27 100%) border-box;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.16), inset 0 -10px 16px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.55),
+        0 4px 10px rgba(0,0,0,.45);
     }
+    /* glass gloss across the top — kept subtle so the housing stays black */
+    .stoplight::before {
+      content:""; position:absolute; left:16px; right:16px; top:2px; height:42%; pointer-events:none;
+      border-radius:999px;
+      background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 50%,rgba(255,255,255,0) 100%);
+      z-index:2;
+    }
+    .stoplight::after { display:none; }
+
+    /* unlit: slightly darker tinted glass so the lit lamp pops harder */
     .stoplight .lamp {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #1a140c; opacity: 0.32;
-      box-shadow: inset 0 3px 8px rgba(0,0,0,.75), 0 0 0 2px #2a2114;
+      position:relative; z-index:1; width:var(--d); height:var(--d); border-radius:50%; opacity:1;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(var(--rgb),.10), rgba(var(--rgb),.03) 100%),
+        #08080A;
+      /* recessed well: dark cavity, bevel ring, top inset shadow, bottom lip catch */
+      box-shadow:
+        inset 0 5px 10px rgba(0,0,0,.92), inset 0 -1px 3px rgba(255,255,255,.12),
+        0 0 0 2px #030304, 0 0 0 4px #25252A, 0 0 0 6px #0A0A0B,
+        0 -3px 6px 6px rgba(0,0,0,.82), 0 2px 1px 6px rgba(255,255,255,.18);
     }
-    .stoplight.on-red .lamp.red { background: #ef4444; opacity: 1; box-shadow: 0 0 22px #ef4444, inset 0 -4px 8px rgba(0,0,0,.25); }
-    .stoplight.on-yellow .lamp.yellow { background: #eab308; opacity: 1; box-shadow: 0 0 22px #eab308, inset 0 -4px 8px rgba(0,0,0,.25); }
-    .stoplight.on-green .lamp.green { background: #22c55e; opacity: 1; box-shadow: 0 0 22px #22c55e, inset 0 -4px 8px rgba(0,0,0,.25); }
+    /* LED dot matrix (staggered): the mask carves the lens into dots */
+    .stoplight .lamp::before {
+      content:""; position:absolute; inset:0; border-radius:50%;
+      background:rgba(var(--rgb),.20);
+      -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38));
+      -webkit-mask-size:var(--dot) var(--dot); -webkit-mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
+              mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.30), rgba(0,0,0,0) calc(var(--dot)*.38));
+              mask-size:var(--dot) var(--dot); mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
+    }
+    /* specular crescent */
+    .stoplight .lamp::after {
+      content:""; position:absolute; z-index:3; pointer-events:none;
+      left:13%; right:13%; top:4%; height:38%;
+      border-radius:50% 50% 50% 50% / 75% 75% 25% 25%;
+      background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 100%);
+      opacity:.4;
+    }
+
+    /* lit: hotter per-dot cores + denser fill + stronger bloom */
+    .stoplight.on-red .lamp.red,
+    .stoplight.on-yellow .lamp.yellow,
+    .stoplight.on-green .lamp.green {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(var(--rgb),.55) 0%, rgba(var(--rgb),.32) 50%, rgba(var(--rgb),.14) 82%, rgba(var(--rgb),.06) 100%),
+        #0b1420;
+      box-shadow:
+        inset 0 3px 6px rgba(0,0,0,.40), inset 0 0 10px rgba(var(--rgb),.35),
+        0 0 0 2px #030304, 0 0 0 4px #25252A, 0 0 0 6px #0A0A0B,
+        0 -3px 6px 6px rgba(0,0,0,.70), 0 2px 1px 6px rgba(255,255,255,.14),
+        0 0 7px 2px rgba(var(--rgb),.90), 0 0 16px 5px rgba(var(--rgb),.48);
+      animation:gsbLedBreath 3.2s ease-in-out infinite;
+    }
+    .stoplight.on-red .lamp.red::before,
+    .stoplight.on-yellow .lamp.yellow::before,
+    .stoplight.on-green .lamp.green::before {
+      /* each LED: tiny white-hot core, then highlight, then saturated color for most of the bead.
+         Percent stops are relative to the --dot tile, so they scale on the mini light.
+         Mask shows ~33% of the tile as a bead; keep the white core to ~8% of the tile. */
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0 8%, var(--hi) 16%, var(--c) 28%, transparent 42%) 0 0 / var(--dot) var(--dot),
+        radial-gradient(circle at 50% 50%, #fff 0 8%, var(--hi) 16%, var(--c) 28%, transparent 42%) calc(var(--dot)/2) calc(var(--dot)/2) / var(--dot) var(--dot),
+        radial-gradient(circle at 50% 46%, var(--hi) 0%, var(--c) 32%, var(--c) 68%, var(--dk) 120%);
+      -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40));
+      -webkit-mask-size:var(--dot) var(--dot); -webkit-mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
+              mask-image:radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40)), radial-gradient(circle at 50% 50%, #000 0 calc(var(--dot)*.33), rgba(0,0,0,0) calc(var(--dot)*.40));
+              mask-size:var(--dot) var(--dot); mask-position:0 0, calc(var(--dot)/2) calc(var(--dot)/2);
+    }
+    .stoplight.on-yellow .lamp.yellow::before {
+      background:
+        radial-gradient(circle at 50% 50%, #fff8d0 0 6%, var(--hi) 14%, var(--c) 28%, transparent 42%) 0 0 / var(--dot) var(--dot),
+        radial-gradient(circle at 50% 50%, #fff8d0 0 6%, var(--hi) 14%, var(--c) 28%, transparent 42%) calc(var(--dot)/2) calc(var(--dot)/2) / var(--dot) var(--dot),
+        radial-gradient(circle at 50% 46%, var(--hi) 0%, var(--c) 28%, var(--c) 70%, var(--dk) 120%);
+    }
+    .stoplight.on-red .lamp.red::after,
+    .stoplight.on-yellow .lamp.yellow::after,
+    .stoplight.on-green .lamp.green::after { opacity:.70; }
     .stoplight-factors {
       font-family: Oswald, "Arial Narrow", sans-serif;
       font-size: 12px; font-weight: 500; letter-spacing: .08em;
@@ -201,29 +290,43 @@
     .card.buoy .age { padding-top: 10px; width: 100%; }
     .card.drift { position: relative; }
     .card.drift .label,
-    .card.drift .flow { padding-right: 72px; }
+    .card.drift .flow { padding-right: 108px; }
     .card.drift .sub { margin-top: 8px; font-size: 16px; color: var(--cream); }
     .card.drift .muted { margin-top: 6px; }
     .drift-light.stoplight {
-      position: absolute; top: 10px; right: 12px; z-index: 2;
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 4px;
-      padding: 4px 6px;
-      background: linear-gradient(180deg, #4a3a22 0%, #1c140c 55%, #0e0b07 100%);
-      border: 2px solid var(--brass);
-      border-radius: 6px;
-      box-shadow: inset 0 1px 0 #d6b56a, inset 0 -4px 8px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35);
+      --d:15px; --dot:2.6px;
+      position:absolute; top:10px; right:12px; z-index:2;
+      gap:10px; padding:5px 9px; border-width:1px; border-radius:999px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg,#1C1C1F 0%,#151517 36%,#0A0A0B 100%) padding-box,
+        linear-gradient(180deg,#f1dc9e 0%,#c4a35a 50%,#7a5d27 100%) border-box;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -3px 5px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.45);
     }
+    .drift-light.stoplight::before { left:7px; right:7px; top:1px; height:42%; }
     .drift-light.stoplight .lamp {
-      width: 15px; height: 15px; border-radius: 50%;
-      background: #1a140c; opacity: 0.32;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,.75), 0 0 0 1px #2a2114;
+      box-shadow:
+        inset 0 2px 3px rgba(0,0,0,.88), inset 0 -0.5px 1px rgba(255,255,255,.10),
+        0 0 0 1px #030304, 0 0 0 2.25px #25252A, 0 0 0 3.5px #0A0A0B,
+        0 -1px 3px 3.5px rgba(0,0,0,.80), 0 1px 1px 3.5px rgba(255,255,255,.16);
     }
-    .drift-light.stoplight.on-red .lamp.red { background: #ef4444; opacity: 1; box-shadow: 0 0 10px #ef4444, inset 0 -2px 4px rgba(0,0,0,.25); }
-    .drift-light.stoplight.on-yellow .lamp.yellow { background: #eab308; opacity: 1; box-shadow: 0 0 10px #eab308, inset 0 -2px 4px rgba(0,0,0,.25); }
-    .drift-light.stoplight.on-green .lamp.green { background: #22c55e; opacity: 1; box-shadow: 0 0 10px #22c55e, inset 0 -2px 4px rgba(0,0,0,.25); }
+    .drift-light.stoplight .lamp::after { display:none; }
+    .drift-light.stoplight.on-red .lamp.red,
+    .drift-light.stoplight.on-yellow .lamp.yellow,
+    .drift-light.stoplight.on-green .lamp.green {
+      box-shadow:
+        inset 0 1px 2px rgba(0,0,0,.35),
+        0 0 0 1px #030304, 0 0 0 2.25px #25252A, 0 0 0 3.5px #0A0A0B,
+        0 -1px 3px 3.5px rgba(0,0,0,.70), 0 1px 1px 3.5px rgba(255,255,255,.14),
+        0 0 4px 1px rgba(var(--rgb),.90), 0 0 8px 2px rgba(var(--rgb),.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stoplight .lamp { animation:none !important; }
+    }
 
     .wind-src { margin: -4px 0 12px; font-size: 14px; line-height: 1.35; color: var(--cream2); }
     .wind-src.airport { color: #9fd3ff; }
@@ -261,7 +364,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v33</div>
+  <div class="app-version" id="app-version">v34</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
