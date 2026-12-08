@@ -1166,3 +1166,77 @@
     parseWuHourly: parseWuHourly,
   };
 })();
+
+/* Lamp crossfade.
+   load() rebuilds #root with innerHTML, so the new lamps are brand-new nodes and
+   a CSS transition would never fire. This remembers the last color of each light
+   and, after a redraw, starts the new light on the OLD color, then switches to
+   the new color so the ::after overlay can fade.
+   Same color on redraw = no class change = no animation. */
+(function () {
+  const last = {};                       // key -> "red" | "yellow" | "green"
+  const COLORS = ["red", "yellow", "green"];
+  const colorOf = (el) => COLORS.find((c) => el.classList.contains("on-" + c));
+  function apply(scope) {
+    scope = scope || document;
+    const lights = [
+      ["main", scope.querySelector(".stoplight-wrap .stoplight")],
+      ["drift", scope.querySelector(".drift-light.stoplight")],
+    ];
+    lights.forEach(([key, el]) => {
+      if (!el) return;
+      const now = colorOf(el);
+      const prev = last[key];
+      last[key] = now;
+      if (!prev || prev === now) return;
+      el.classList.remove("on-" + now);
+      el.classList.add("on-" + prev);
+      // Commit the old color before switching. rAF is unreliable here: iOS can
+      // fire it before the first paint when the app returns to the foreground.
+      el.getAnimations({ subtree: true }).forEach((a) => {   // drop any transition in flight
+        if (a.constructor.name === "CSSTransition" && a.transitionProperty === "opacity") a.cancel();
+      });
+      void el.offsetWidth;
+      el.classList.remove("on-" + prev);
+      el.classList.add("on-" + now);
+    });
+  }
+  window.GSBFade = { apply, _last: last };
+})();
+
+/* Wind number count.
+   Counts the big SoMAS wind number from the old value to the new one over 600ms
+   (ease-in-out cubic), whole numbers only. Runs ONLY when the number changed since
+   the last draw: same value, first load, or "—" = no animation.
+   The last value lives in memory, so a full page reload starts fresh with no count;
+   returning via pageshow / visibilitychange (which call load()) will count if the
+   buoy value moved. */
+(function () {
+  const DURATION = 600;
+  let last = null;
+  let raf = 0;
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);   // ease-in-out cubic
+  function frame(el, from, to, p) {
+    el.textContent = String(Math.round(from + (to - from) * ease(Math.min(1, Math.max(0, p)))));
+  }
+  function apply(scope) {
+    const el = (scope || document).querySelector(".card.buoy .buoy-speed .big");
+    if (!el) return;
+    const to = parseInt(el.textContent, 10);
+    const from = last;
+    last = Number.isNaN(to) ? null : to;
+    if (from == null || Number.isNaN(to) || from === to) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cancelAnimationFrame(raf);
+    el.style.fontVariantNumeric = "tabular-nums";   // keeps width steady while counting
+    const t0 = performance.now();
+    frame(el, from, to, 0);
+    const tick = (t) => {
+      const p = (t - t0) / DURATION;
+      frame(el, from, to, p);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  window.GSBWind = { apply, frame, DURATION, _set: (v) => { last = v; } };
+})();

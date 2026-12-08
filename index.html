@@ -192,19 +192,37 @@
       box-shadow: inset 0 1px 3px rgba(0,0,0,.45);
     }
     .stoplight .lamp::before { display:none; content:none; }
-    .stoplight .lamp::after { display:none; content:none; }
-
-    .stoplight.on-red .lamp.red,
-    .stoplight.on-yellow .lamp.yellow,
-    .stoplight.on-green .lamp.green {
-      background:
-        radial-gradient(circle at 50% 40%, var(--hi) 0 10%, var(--c) 48%, var(--dk) 100%);
+    /* Lit look lives on ::after so it can crossfade. 0.5s ease-in-out on both
+       sides (they overlap, so there is no dark gap). Lamp body stays unlit. */
+    .stoplight .lamp::after {
+      content: "";
+      display: block;
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, var(--hi) 0 10%, var(--c) 48%, var(--dk) 100%);
       box-shadow:
         inset 0 1px 2px rgba(255,255,255,.12),
         inset 0 -2px 4px rgba(0,0,0,.22),
         0 0 6px 1px rgba(var(--rgb),.88), 0 0 14px 4px rgba(var(--rgb),.40);
+      opacity: 0;
+      transition: opacity .5s ease-in-out;
+    }
+    .drift-light.stoplight .lamp::after {
+      display: block; content: "";
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.16),
+        0 0 4px 1px rgba(var(--rgb),.88), 0 0 8px 2px rgba(var(--rgb),.38);
+    }
+    .stoplight.on-red .lamp.red,
+    .stoplight.on-yellow .lamp.yellow,
+    .stoplight.on-green .lamp.green {
+      background: radial-gradient(circle at 50% 46%, rgba(var(--rgb),.10) 0%, rgba(var(--rgb),.03) 45%, #121212 100%);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.45);
       animation:gsbLedBreath 3.2s ease-in-out infinite;
     }
+    .stoplight.on-red .lamp.red::after,
+    .stoplight.on-yellow .lamp.yellow::after,
+    .stoplight.on-green .lamp.green::after { opacity: 1; }
     .stoplight-factors {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 12px; font-weight: 500; letter-spacing: .08em;
@@ -286,18 +304,11 @@
     .drift-light.stoplight .lamp {
       box-shadow: inset 0 1px 2px rgba(0,0,0,.45);
     }
-    .drift-light.stoplight .lamp::before,
-    .drift-light.stoplight .lamp::after { display:none; content:none; }
-    .drift-light.stoplight.on-red .lamp.red,
-    .drift-light.stoplight.on-yellow .lamp.yellow,
-    .drift-light.stoplight.on-green .lamp.green {
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.16),
-        0 0 4px 1px rgba(var(--rgb),.88), 0 0 8px 2px rgba(var(--rgb),.38);
-    }
+    .drift-light.stoplight .lamp::before { display:none; content:none; }
 
     @media (prefers-reduced-motion: reduce) {
       .stoplight .lamp { animation:none !important; }
+      .stoplight .lamp::after { transition: none; }
     }
 
     .wind-src { margin: -4px 0 12px; font-size: 14px; line-height: 1.35; color: #8a96a8; }
@@ -336,7 +347,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v39</div>
+  <div class="app-version" id="app-version">v40</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
@@ -359,6 +370,12 @@
       const x = (m) => pad.l + (m / spanM) * (W - pad.l - pad.r);
       const y = (v) => pad.t + (1 - (v - vmin) / (vmax - vmin)) * (H - pad.t - pad.b);
       const d = curve.map((p, i) => `${i ? "L" : "M"}${x(p.m).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+      const base = H - pad.b;
+      const x0 = x(curve[0].m).toFixed(1);
+      const x1 = x(curve[curve.length - 1].m).toFixed(1);
+      const tideFillDefs = `<defs><linearGradient id="tideWater" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(70,130,190,0.35)"/><stop offset="1" stop-color="rgba(70,130,190,0.06)"/>
+      </linearGradient></defs>`;
       const yTicks = [];
       const step = vmax - vmin > 1.2 ? 0.5 : 0.25;
       const start = Math.ceil(vmin / step) * step;
@@ -389,6 +406,8 @@
         <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
           <rect width="${W}" height="${H}" fill="#f5f7fa"/>
           ${grid}
+          ${tideFillDefs}
+          <path d="${d} L${x1},${base} L${x0},${base} Z" fill="url(#tideWater)" stroke="none"/>
           <path d="${d}" fill="none" stroke="#1f4e79" stroke-width="2.4"/>
           <line x1="${x(nowM)}" x2="${x(nowM)}" y1="${pad.t}" y2="${H-pad.b}" stroke="#2e6b45" stroke-width="2"/>
           <text transform="translate(${x(nowM)+12},${(pad.t+H-pad.b)/2}) rotate(-90)" font-size="11" fill="#2e6b45" text-anchor="middle">Current Time</text>
@@ -552,6 +571,8 @@
         if (d.errors && d.errors.length) html += `<p class="err">${d.errors.join(" · ")}</p>`;
         window._gsbLast = d;
         root.innerHTML = html;
+        GSBFade.apply();
+        GSBWind.apply();
         $("refresh").onclick = load;
         const shareBtn = $("share");
         if (shareBtn) shareBtn.onclick = shareNow;
