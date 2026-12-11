@@ -155,13 +155,13 @@
     .stoplight-wrap { display: flex; flex-direction: column; align-items: center; margin: 2px 0 16px; }
     /* L2 ultra-minimal matte pill. No brass, no LED dots, no gloss.
        Smooth solid lamps; unlit lamps very dim. Glow stays inside the housing.
-       Colors: red #FF1A3C, amber #FFD000, green #1EFF3C. */
+       Colors: red #FF1A3C, amber #FFD000, green #4CBB17. */
     .stoplight .lamp.red    { --hi:#FF4A5C; --c:#FF1A3C; --dk:#B80022; --rgb:255,26,60; }
     .stoplight .lamp.yellow { --hi:#FFE45C; --c:#FFD000; --dk:#C49000; --rgb:255,208,0; }
-    .stoplight .lamp.green  { --hi:#7DFF8A; --c:#1EFF3C; --dk:#0C9A20; --rgb:30,255,60; }
+    .stoplight .lamp.green  { --hi:#7EE04C; --c:#4CBB17; --dk:#2E7A0A; --rgb:76,187,23; }
     .stoplight.on-red    { --gx:19%; --gc:255,26,60; }
     .stoplight.on-yellow { --gx:50%; --gc:255,208,0; }
-    .stoplight.on-green  { --gx:81%; --gc:30,255,60; }
+    .stoplight.on-green  { --gx:81%; --gc:76,187,23; }
 
     @keyframes gsbLedBreath {
       0%,100% { filter:brightness(1); }
@@ -347,7 +347,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v40</div>
+  <div class="app-version" id="app-version">v41</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
