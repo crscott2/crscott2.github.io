@@ -9,9 +9,8 @@
   const WORKER_URL = "https://gsb-buoy.crscott2.workers.dev/";
   const PLACE = "Great South Bay · Patchogue–Sayville";
   const BUOY_URL = "https://po.somas.stonybrook.edu/GSB/B1RT.html";
-  // SoMAS B1RT.html sends no Access-Control-Allow-Origin. Order: SoMAS direct,
-  // buoy.json (Actions) first, then NWS 44069, cors proxies, then direct SoMAS.
-  const BUOY_PROXY = "https://api.allorigins.win/raw?url=" + encodeURIComponent(BUOY_URL);
+  // SoMAS B1RT.html sends no Access-Control-Allow-Origin. Order: Worker,
+  // buoy.json (Actions), then NWS 44069.
   const NWS_44069 = "https://api.weather.gov/stations/44069/observations/latest";
   // Backup wind when the buoy wind is stale (same 90-min threshold the UI uses).
   const BUOY_STALE_MIN = 90;
@@ -720,8 +719,8 @@
   }
 
   async function fetchBuoy() {
-    // 1) same-origin buoy.json (GitHub Action; runs irregularly, often hours apart)
-    // 2) NWS API 44069 (same buoy, no water temp)  3) allorigins proxy → SoMAS HTML
+    // 1) Cloudflare Worker  2) same-origin buoy.json (GitHub Action)
+    // 3) NWS API 44069 (same buoy, no water temp)
     // If every source is old (buoy itself offline), use the newest one we got.
     const workerUrl = (typeof window !== "undefined" && window.GSB_WORKER_URL) || WORKER_URL;
     let fromWorker = null;
@@ -747,12 +746,7 @@
         await getJson(NWS_44069, { headers: { Accept: "application/geo+json" } })
       );
       alt.sourceLabel = "NWS 44069";
-    } catch (eNws) {
-      try {
-        alt = parseBuoy(await getText(BUOY_PROXY));
-        alt.sourceLabel = "SoMAS";
-      } catch (eProxy) { alt = null; }
-    }
+    } catch (eNws) { alt = null; }
     if (fromWorker && (!alt || obsMs(fromWorker) > obsMs(alt))) alt = fromWorker;
     let best = alt;
     if (snap && snap.windKt != null && (!alt || obsMs(snap) >= obsMs(alt))) best = snap;

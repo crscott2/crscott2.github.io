@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://radar.weather.gov; connect-src 'self' https://gsb-buoy.crscott2.workers.dev https://api.weather.gov https://api.open-meteo.com https://tgftp.nws.noaa.gov https://api.weather.com https://api.tidesandcurrents.noaa.gov; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -347,7 +348,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v41</div>
+  <div class="app-version" id="app-version">v42</div>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
@@ -469,7 +470,7 @@
             <div class="lamp yellow"></div>
             <div class="lamp green"></div>
           </div>
-          <div class="stoplight-factors">${slfacts || ""}</div>
+          <div class="stoplight-factors">${esc(slfacts)}</div>
         </div>`;
         if (alerts.length) {
           html += `<div class="card alert"><div class="label">Alert</div>` +
@@ -493,9 +494,9 @@
               <div class="lamp green"></div>
             </div>
             <div class="label">Drift Conditions</div>
-            <div class="flow ${fl.verdict}">${fl.label}</div>
-            <div class="sub">${fl.tide ? fl.tide[0].toUpperCase()+fl.tide.slice(1) : ""} · water ${fl.waterMoves || ""}</div>
-            <div class="muted">${fl.detail || ""} Wind from ${fl.windFrom || "—"}.</div>
+            <div class="flow ${fl.verdict}">${esc(fl.label)}</div>
+            <div class="sub">${fl.tide ? esc(fl.tide[0].toUpperCase()+fl.tide.slice(1)) : ""} · water ${esc(fl.waterMoves || "")}</div>
+            <div class="muted">${esc(fl.detail || "")} Wind from ${esc(fl.windFrom || "—")}.</div>
           </div>`;
         }
         let obsLine = d.buoy ? "Observation age unknown" : "Buoy and backup wind unavailable right now";
@@ -546,29 +547,29 @@
             <div class="buoy-cell"><div class="buoy-k">Gust</div><div class="${gustCls}">${gustInner}</div></div>
           </div>
           <div class="age">
-            <div class="muted ${stale ? "stale" : ""}">${stale ? "STALE · " : ""}${wb ? "Air/water: " : ""}${obsLine}</div>
+            <div class="muted ${stale ? "stale" : ""}">${stale ? "STALE · " : ""}${wb ? "Air/water: " : ""}${esc(obsLine)}</div>
             ${refreshLine ? `<div class="muted">${refreshLine}</div>` : ""}
           </div>
         </div>`;
         html += `<div class="card">
           <div class="label">Patchogue tide</div>
           ${tideChart(t)}
-          <div class="sub">${t.state ? t.state.charAt(0).toUpperCase()+t.state.slice(1) : "—"}
-            ${t.nextHigh ? " · High " + t.nextHigh.time : ""}
-            ${t.nextLow ? " · Low " + t.nextLow.time : ""}</div>
+          <div class="sub">${t.state ? esc(t.state.charAt(0).toUpperCase()+t.state.slice(1)) : "—"}
+            ${t.nextHigh ? " · High " + esc(t.nextHigh.time) : ""}
+            ${t.nextLow ? " · Low " + esc(t.nextLow.time) : ""}</div>
         </div>`;
         const rad = d.radar || {};
         html += `<div class="card">
-          <div class="label">${rad.label || "Radar"}</div>
-          <a href="${rad.page || rad.loop}"><img class="radar" alt="KOKX radar loop" src="${rad.loop}?t=${Date.now()}" /></a>
+          <div class="label">${esc(rad.label || "Radar")}</div>
+          <a href="${esc(rad.page || rad.loop)}"><img class="radar" alt="KOKX radar loop" src="${esc(rad.loop)}?t=${Date.now()}" /></a>
         </div>`;
         if (m.periods && m.periods.length) {
           html += `<div class="card marine"><div class="label">Marine Zone Forecast</div>` +
-            m.periods.slice(0,3).map(p => `<p><span class="pname">${p.name}.</span> ${p.text}</p>`).join("") +
-            `<div class="muted">${m.issued || ""}</div></div>`;
+            m.periods.slice(0,3).map(p => `<p><span class="pname">${esc(p.name)}.</span> ${esc(p.text)}</p>`).join("") +
+            `<div class="muted">${esc(m.issued || "")}</div></div>`;
         }
         html += `<div class="actions"><button id="refresh">Refresh</button><button type="button" class="share" id="share">Share</button></div>`;
-        if (d.errors && d.errors.length) html += `<p class="err">${d.errors.join(" · ")}</p>`;
+        if (d.errors && d.errors.length) html += `<p class="err">${esc(d.errors.join(" · "))}</p>`;
         window._gsbLast = d;
         root.innerHTML = html;
         GSBFade.apply();
@@ -577,7 +578,7 @@
         const shareBtn = $("share");
         if (shareBtn) shareBtn.onclick = shareNow;
       } catch (e) {
-        root.innerHTML = `<p class="err">Could not load conditions. ${e}</p><button id="refresh">Retry</button>`;
+        root.innerHTML = `<p class="err">Could not load conditions. ${esc(e)}</p><button id="refresh">Retry</button>`;
         $("refresh").onclick = load;
       }
     }

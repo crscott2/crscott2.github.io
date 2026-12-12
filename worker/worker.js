@@ -6,7 +6,7 @@
 const SOMAS_URL = "https://po.somas.stonybrook.edu/GSB/B1RT.html";
 const NDBC_URL = "https://www.ndbc.noaa.gov/data/realtime2/44069.txt";
 const NDBC_PAGE = "https://www.ndbc.noaa.gov/station_page.php?station=44069";
-const UA = "GSBBay-Worker/1.0 (crscott2@gmail.com)";
+const UA = "GSBBay-Worker/1.0 (crscott2@users.noreply.github.com)";
 const ET = "America/New_York";
 const CACHE_SECONDS = 300;
 const ALLOWED_ORIGINS = [

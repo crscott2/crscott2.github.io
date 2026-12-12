@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "buoy.json"
 URL = "https://po.somas.stonybrook.edu/GSB/B1RT.html"
-UA = "GSBBay/1.0 (crscott2@gmail.com)"
+UA = "GSBBay/1.0 (crscott2@users.noreply.github.com)"
 ET = ZoneInfo("America/New_York")
 RETRIES = 3
 TIMEOUT = 45
