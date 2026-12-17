@@ -25,15 +25,7 @@
   const MARINE_TGFTP = "https://tgftp.nws.noaa.gov/data/forecasts/marine/coastal/an/anz345.txt";
   const CWF_LIST = "https://api.weather.gov/products/types/CWF/locations/OKX";
   const ALERTS_URL = "https://api.weather.gov/alerts/active?zone=ANZ345,NYZ080";
-  // Weather Underground / weather.com hourly for Bayport 11705 (same source as WU site).
-  const WU_ZIP = "11705";
-  const WU_GEOCODE = "40.738,-73.052";
-  const WU_API_KEY = "53b89abc03d14d7ab89abc03d1dd7ab6";
-  const WU_HOURLY =
-    "https://api.weather.com/v3/wx/forecast/hourly/15day" +
-    "?apiKey=" + WU_API_KEY +
-    "&geocode=" + encodeURIComponent(WU_GEOCODE) +
-    "&units=e&language=en-US&format=json";
+  // NWS hourly for the Bayport grid (sky / rain / fog).
   const NWS_HOURLY = "https://api.weather.gov/gridpoints/OKX/65,49/forecast/hourly";
   const TIDES_BASE =
     "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter" +
@@ -596,8 +588,8 @@
       else factors.push(["waves", "yellow", gfmt(wave) + " ft"]);
     }
 
-    // Waves stay on marine CWF. Rain / t-storms / fog / sky use local hourly
-    // Weather Underground for 11705 (next 4 hours only).
+    // Waves stay on marine CWF. Rain / t-storms / fog / sky use NWS hourly
+    // (next 4 hours only).
     const hours = (hourly && hourly.hours) || [];
     const wxBlob = hours.map(function (h) {
       // precipType is often "rain" even at 0% chance; only trust the phrase here.
@@ -828,14 +820,6 @@
     return tides;
   }
 
-  function parseWuLocalTime(s) {
-    if (!s) return null;
-    // WU uses -0400; Date needs -04:00
-    const norm = String(s).replace(/([+-]\d{2})(\d{2})$/, "$1:$2");
-    const d = new Date(norm);
-    return Number.isNaN(d.getTime()) ? null : d;
-  }
-
   function hoursInNext(hours, windowHours, now) {
     now = now || new Date();
     const t0 = now.getTime();
@@ -846,28 +830,6 @@
       const end = start + 3600 * 1000;
       return end > t0 && start <= t1;
     });
-  }
-
-  function parseWuHourly(data) {
-    const times = (data && data.validTimeLocal) || [];
-    const out = [];
-    for (let i = 0; i < times.length; i++) {
-      const start = parseWuLocalTime(times[i]);
-      if (!start) continue;
-      out.push({
-        start: start,
-        phrase: (data.wxPhraseLong && data.wxPhraseLong[i]) || (data.wxPhraseShort && data.wxPhraseShort[i]) || "",
-        precipChance: data.precipChance ? data.precipChance[i] : null,
-        precipType: data.precipType ? data.precipType[i] : null,
-        qpf: data.qpf ? data.qpf[i] : null,
-        iconCode: data.iconCode ? data.iconCode[i] : null,
-      });
-    }
-    return {
-      source: "Weather Underground",
-      zip: WU_ZIP,
-      hours: hoursInNext(out, 4),
-    };
   }
 
   function parseNwsHourly(data) {
@@ -888,19 +850,15 @@
     }
     return {
       source: "NWS hourly",
-      zip: WU_ZIP,
+      zip: "11705",
       hours: hoursInNext(out, 4),
     };
   }
 
   async function fetchHourlyWx() {
-    try {
-      return parseWuHourly(await getJson(WU_HOURLY));
-    } catch (e1) {
-      return parseNwsHourly(
-        await getJson(NWS_HOURLY, { headers: { Accept: "application/geo+json", "User-Agent": "GSBBay/1.0" } })
-      );
-    }
+    return parseNwsHourly(
+      await getJson(NWS_HOURLY, { headers: { Accept: "application/geo+json", "User-Agent": "GSBBay/1.0" } })
+    );
   }
 
   function formatAlertWhen(iso) {
@@ -1157,7 +1115,6 @@
     periodTimeRange: periodTimeRange,
     periodsInNextHours: periodsInNextHours,
     fetchHourlyWx: fetchHourlyWx,
-    parseWuHourly: parseWuHourly,
   };
 })();
 

@@ -266,7 +266,7 @@
       $("flow").className = "flow"; $("flow").textContent = "—"; $("flow-sub").textContent = "";
     }
 
-    // next few hours of sky / rain (Weather Underground hourly, NWS fallback)
+    // next few hours of sky / rain (NWS hourly)
     var hours = ((d.hourly && d.hourly.hours) || []).slice(0, (d.alerts || []).length ? 2 : 3);
     $("wx").innerHTML = hours.length ? '<div class="k" style="font-size:15px">Next hours</div>' + hours.map(function (h) {
       var pop = h.precipChance != null && Number(h.precipChance) > 0 ? Math.round(h.precipChance) + "%" : "";

@@ -1,4 +1,4 @@
-const CACHE = "gsb-v42";
+const CACHE = "gsb-v43";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then(() => self.skipWaiting()));
 });
@@ -26,11 +26,7 @@ self.addEventListener("fetch", (e) => {
     h === "workers.dev" ||
     h.endsWith(".workers.dev") ||
     h === "open-meteo.com" ||
-    h.endsWith(".open-meteo.com") ||
-    h === "weather.com" ||
-    h.endsWith(".weather.com") ||
-    h === "wunderground.com" ||
-    h.endsWith(".wunderground.com");
+    h.endsWith(".open-meteo.com");
   const isHtml =
     e.request.mode === "navigate" ||
     u.pathname.endsWith(".html") ||
