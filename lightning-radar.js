@@ -535,13 +535,25 @@
   }
 
   async function loadLightning() {
+    var data = null;
     try {
-      var data = await getJson("lightning.json?t=" + Date.now());
-      state.lightningMeta = data || {};
-      state.flashes = (data && data.flashes) || [];
+      data = await getJson(
+        "https://raw.githubusercontent.com/crscott2/crscott2.github.io/data/lightning.json?t=" +
+          Date.now()
+      );
     } catch (e) {
+      try {
+        data = await getJson("./lightning.json?t=" + Date.now());
+      } catch (e2) {
+        data = null;
+      }
+    }
+    if (!data) {
       state.lightningMeta = null;
       state.flashes = [];
+    } else {
+      state.lightningMeta = data || {};
+      state.flashes = (data && data.flashes) || [];
     }
     refreshStrikeLayer();
   }
