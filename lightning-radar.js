@@ -13,10 +13,10 @@
     "30-60": "#94A3B8",
   };
   var AGE_SIZE = {
-    "0-5": 0.84,
-    "5-15": 0.70,
-    "15-30": 0.58,
-    "30-60": 0.46,
+    "0-5": 1.01,
+    "5-15": 0.84,
+    "15-30": 0.70,
+    "30-60": 0.55,
   };
   var AGE_OPACITY = {
     "0-5": 1,
@@ -209,10 +209,10 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
-    /* Strong dark outline so every band stays readable on Positron and radar. */
+    /* Hairline outline first, then fill on top so the stroke never eats the color. */
     traceBolt(ctx);
     ctx.strokeStyle = BOLT_OUTLINE;
-    ctx.lineWidth = crisp ? 3.8 : 3.35;
+    ctx.lineWidth = crisp ? 1.55 : 1.45;
     ctx.stroke();
 
     traceBolt(ctx);
