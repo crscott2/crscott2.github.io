@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://radar.weather.gov; connect-src 'self' https://gsb-buoy.crscott2.workers.dev https://api.weather.gov https://api.open-meteo.com https://tgftp.nws.noaa.gov https://api.tidesandcurrents.noaa.gov; object-src 'none'; base-uri 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://radar.weather.gov https://tiles.openfreemap.org https://mesonet.agron.iastate.edu; connect-src 'self' https://gsb-buoy.crscott2.workers.dev https://api.weather.gov https://api.open-meteo.com https://tgftp.nws.noaa.gov https://api.tidesandcurrents.noaa.gov https://tiles.openfreemap.org https://mesonet.agron.iastate.edu; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180-v9.png" />
   <link rel="apple-touch-icon" href="icon-180-v9.png" />
+  <link rel="stylesheet" href="vendor/maplibre-gl.css" />
   <title>GSB</title>
   <meta name="gsb-build" content="21" />
   <style>
@@ -102,6 +103,108 @@
       width: 100%; border-radius: 6px; background: #000; display: block;
       border: 1px solid rgba(255,255,255,.10);
       box-shadow: none;
+    }
+    .lr-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lr-head .label { margin-bottom: 0; }
+    .status-pill {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: #d8dee6;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+    .mapwrap {
+      position: relative;
+      width: 100%;
+      height: 392px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: #e6e8ea;
+    }
+    #gsb-map { position: absolute; inset: 0; }
+    .mapwrap .maplibregl-canvas { outline: none; }
+    .mapwrap .maplibregl-ctrl-attrib, .mapwrap .maplibregl-ctrl-logo { display: none !important; }
+    .lr-ctl { position: absolute; z-index: 3; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+    .lr-topleft { top: 8px; left: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .lr-rowbtns { display: flex; gap: 6px; align-items: stretch; }
+    .lr-seg {
+      display: flex; border: 1.5px solid #1c1c1c; border-radius: 8px; overflow: hidden; background: #fff;
+      height: 30px;
+    }
+    .lr-seg button {
+      appearance: none; border: 0; background: #fff; color: #1a2230;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 7px; margin: 0; flex: 0 0 auto;
+      font-size: 10px; font-weight: 750; letter-spacing: .04em;
+      text-transform: none; border-radius: 0;
+    }
+    .lr-seg button.on { background: #111; color: #fff; }
+    .lr-seg button + button { border-left: 1.5px solid #1c1c1c; }
+    .lr-tog {
+      appearance: none;
+      display: flex; align-items: center; gap: 4px;
+      height: 30px; padding: 0 8px; margin: 0; flex: 0 0 auto;
+      border: 1.5px solid #1c1c1c; border-radius: 8px;
+      background: #fff; color: #1a2230;
+      font-size: 10px; font-weight: 750; letter-spacing: .04em;
+      text-transform: none;
+    }
+    .lr-tog.on { background: #111; color: #fff; }
+    .lr-tog svg { width: 12px; height: 12px; display: block; }
+    .lr-tog.on svg { stroke: #7ec8ff; }
+    .lr-tog.on.warn svg { stroke: #fff; }
+    .lr-zoom {
+      top: 8px; right: 8px;
+      width: 32px;
+      border: 1.5px solid #1c1c1c; border-radius: 8px; overflow: hidden; background: #fff;
+    }
+    .lr-zoom button {
+      appearance: none; border: 0; background: #fff; width: 100%;
+      height: 30px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; color: #1a2230; line-height: 1;
+      padding: 0; margin: 0; border-radius: 0; text-transform: none; letter-spacing: 0;
+    }
+    .lr-zoom button + button { border-top: 1.5px solid #1c1c1c; font-size: 20px; }
+    .lr-legend {
+      left: 8px; bottom: 8px;
+      display: flex; align-items: center; gap: 5px;
+      height: 30px; padding: 0 8px;
+      background: #fff; border: 1.5px solid #1c1c1c; border-radius: 8px;
+      color: #1a2230; font-size: 9.5px; font-weight: 700; letter-spacing: .02em;
+      white-space: nowrap; max-width: calc(100% - 56px); overflow: hidden;
+    }
+    .lr-legend b { font-weight: 800; letter-spacing: .06em; margin-right: 1px; }
+    .lr-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .lr-recenter {
+      right: 8px; bottom: 8px;
+      width: 32px; height: 32px; padding: 0; margin: 0;
+      background: #fff; border: 1.5px solid #1c1c1c; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      text-transform: none;
+    }
+    .lr-recenter svg { width: 16px; height: 16px; }
+    .lr-summary { margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .lr-sumrow {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .lr-sumk { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8a96a8; }
+    .lr-sumv { font-size: 14px; font-weight: 600; color: #f5f7fa; text-align: right; }
+    .lr-src {
+      margin-top: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 10px; letter-spacing: .04em; color: #8a96a8; text-align: right;
+    }
+    .maplibregl-popup-content {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 12px; line-height: 1.35; color: #1a2230; padding: 8px 10px;
     }
     button {
       appearance: none;
@@ -311,6 +414,9 @@
       .stoplight .lamp { animation:none !important; }
       .stoplight .lamp::after { transition: none; }
     }
+    @media (min-width: 720px) {
+      .mapwrap { height: 460px; }
+    }
 
     .wind-src { margin: -4px 0 12px; font-size: 14px; line-height: 1.35; color: #8a96a8; }
     .wind-src.airport { color: #9fd3ff; }
@@ -348,8 +454,10 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v43</div>
+  <div class="app-version" id="app-version">v44</div>
+  <script src="vendor/maplibre-gl-csp.js"></script>
   <script src="app.js"></script>
+  <script src="lightning-radar.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=27");
     const $ = (id) => document.getElementById(id);
@@ -558,10 +666,56 @@
             ${t.nextHigh ? " · High " + esc(t.nextHigh.time) : ""}
             ${t.nextLow ? " · Low " + esc(t.nextLow.time) : ""}</div>
         </div>`;
-        const rad = d.radar || {};
-        html += `<div class="card">
-          <div class="label">${esc(rad.label || "Radar")}</div>
-          <a href="${esc(rad.page || rad.loop)}"><img class="radar" alt="KOKX radar loop" src="${esc(rad.loop)}?t=${Date.now()}" /></a>
+        html += `<div class="card lr-card" id="lr-card">
+          <div class="lr-head">
+            <div class="label">Lightning &amp; Radar</div>
+            <div class="status-pill" id="lr-status">GOES-19 GLM</div>
+          </div>
+          <div class="mapwrap" id="mapwrap">
+            <div id="gsb-map"></div>
+            <div class="lr-ctl lr-topleft">
+              <div class="lr-rowbtns">
+                <div class="lr-seg">
+                  <button type="button" class="on" id="lr-15">15 MIN</button>
+                  <button type="button" id="lr-60">60 MIN</button>
+                </div>
+                <button type="button" class="lr-tog on" id="lr-radar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#7ec8ff" stroke-width="2.2" stroke-linecap="round"><path d="M7 16a4 4 0 0 1 .4-8 5.2 5.2 0 0 1 10 1.4A3.6 3.6 0 0 1 17.5 16H7z"/><path d="M8 19l1.2-2M12 19.5l1.2-2M16 19l1.2-2"/></svg>
+                  RADAR
+                </button>
+              </div>
+              <div class="lr-rowbtns">
+                <button type="button" class="lr-tog warn" id="lr-warnings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1a2230" stroke-width="2.1" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.6" r=".7" fill="#1a2230" stroke="none"/></svg>
+                  WARNINGS
+                </button>
+              </div>
+            </div>
+            <div class="lr-ctl lr-zoom">
+              <button type="button" id="lr-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="lr-zoom-out" aria-label="Zoom out">−</button>
+            </div>
+            <div class="lr-ctl lr-legend">
+              <b>AGE</b>
+              <i class="lr-dot" style="background:#e11d48"></i><span>0–5</span>
+              <i class="lr-dot" style="background:#f97316"></i><span>5–15</span>
+              <i class="lr-dot" style="background:#f59e0b"></i><span>15–30</span>
+              <i class="lr-dot" style="background:#94a3b8"></i><span>30–60</span>
+              <span>min</span>
+            </div>
+            <button type="button" class="lr-ctl lr-recenter" id="lr-recenter" aria-label="Recenter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a2230" stroke-width="2">
+                <circle cx="12" cy="12" r="3.2"/>
+                <circle cx="12" cy="12" r="7.2"/>
+                <path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="lr-summary">
+            <div class="lr-sumrow"><span class="lr-sumk">Closest strike</span><span class="lr-sumv" id="lr-closest">Checking…</span></div>
+            <div class="lr-sumrow"><span class="lr-sumk">NWS warnings</span><span class="lr-sumv" id="lr-warn">Checking…</span></div>
+          </div>
+          <div class="lr-src">NOAA GOES-19 GLM · NEXRAD · NWS · OpenFreeMap</div>
         </div>`;
         if (m.periods && m.periods.length) {
           html += `<div class="card marine"><div class="label">Marine Zone Forecast</div>` +
@@ -574,6 +728,7 @@
         root.innerHTML = html;
         GSBFade.apply();
         GSBWind.apply();
+        if (window.GSBLR) GSBLR.mount();
         $("refresh").onclick = load;
         const shareBtn = $("share");
         if (shareBtn) shareBtn.onclick = shareNow;

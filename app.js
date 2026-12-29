@@ -1043,7 +1043,7 @@
       hourly: null,
       radar: {
         site: "KOKX",
-        label: "NWS Upton radar",
+        label: "Lightning & Radar",
         loop: "https://radar.weather.gov/ridge/standard/KOKX_loop.gif",
         latest: "https://radar.weather.gov/ridge/standard/KOKX_0.gif",
         page: "https://radar.weather.gov/station/KOKX",

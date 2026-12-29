@@ -1,0 +1,40 @@
+name: Fetch GOES-19 lightning
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-goes19-lightning
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install NetCDF
+        run: python3 -m pip install --quiet netCDF4 numpy
+
+      - name: Fetch lightning snapshot
+        run: python3 scripts/fetch_lightning.py
+
+      - name: Commit lightning.json if changed
+        run: |
+          git add lightning.json
+          if git diff --cached --quiet; then
+            echo "lightning.json unchanged"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update lightning.json from GOES-19 GLM"
+          git pull --rebase origin main
+          git push
