@@ -24,8 +24,9 @@ OUT = ROOT / "lightning.json"
 BUCKET = "https://noaa-goes19.s3.amazonaws.com"
 PREFIX = "GLM-L2-LCFA"
 UA = "GSBBay/1.0 (crscott2@users.noreply.github.com)"
-CENTER_LAT = 40.7654
-CENTER_LON = -73.0151
+# Mouth of Browns River (USGS Brown Creek Mouth at Sayville).
+CENTER_LAT = 40.7194
+CENTER_LON = -73.0683
 RADIUS_MI = 120.0
 WINDOW_MIN = 60
 RETRIES = 3

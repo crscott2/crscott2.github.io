@@ -181,7 +181,11 @@
       white-space: nowrap; max-width: calc(100% - 56px); overflow: hidden;
     }
     .lr-legend b { font-weight: 800; letter-spacing: .06em; margin-right: 1px; }
-    .lr-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .lr-bolt {
+      width: 8px; height: 11px; display: inline-block; flex: 0 0 auto;
+      vertical-align: -1px;
+    }
+    .lr-bolt.fresh { width: 9px; height: 12px; }
     .lr-recenter {
       right: 8px; bottom: 8px;
       width: 32px; height: 32px; padding: 0; margin: 0;
@@ -454,7 +458,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v44</div>
+  <div class="app-version" id="app-version">v45</div>
   <script src="vendor/maplibre-gl-csp.js"></script>
   <script src="app.js"></script>
   <script src="lightning-radar.js"></script>
@@ -697,13 +701,13 @@
             </div>
             <div class="lr-ctl lr-legend">
               <b>AGE</b>
-              <i class="lr-dot" style="background:#e11d48"></i><span>0–5</span>
-              <i class="lr-dot" style="background:#f97316"></i><span>5–15</span>
-              <i class="lr-dot" style="background:#f59e0b"></i><span>15–30</span>
-              <i class="lr-dot" style="background:#94a3b8"></i><span>30–60</span>
+              <svg class="lr-bolt fresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#e11d48" stroke="#12161c" stroke-width="1.7" stroke-linejoin="round"/></svg><span>0–5</span>
+              <svg class="lr-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#f97316" stroke="#12161c" stroke-width="1.6" stroke-linejoin="round"/></svg><span>5–15</span>
+              <svg class="lr-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#f59e0b" stroke="#12161c" stroke-width="1.6" stroke-linejoin="round"/></svg><span>15–30</span>
+              <svg class="lr-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#94a3b8" stroke="#12161c" stroke-width="1.6" stroke-linejoin="round"/></svg><span>30–60</span>
               <span>min</span>
             </div>
-            <button type="button" class="lr-ctl lr-recenter" id="lr-recenter" aria-label="Recenter">
+            <button type="button" class="lr-ctl lr-recenter" id="lr-recenter" aria-label="Recenter on Browns River, Sayville" title="Browns River, Sayville">
               <svg viewBox="0 0 24 24" fill="none" stroke="#1a2230" stroke-width="2">
                 <circle cx="12" cy="12" r="3.2"/>
                 <circle cx="12" cy="12" r="7.2"/>
