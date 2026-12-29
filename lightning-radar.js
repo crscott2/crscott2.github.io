@@ -10,6 +10,18 @@
     "15-30": "#f59e0b",
     "30-60": "#94a3b8",
   };
+  var AGE_BUCKETS = ["0-5", "5-15", "15-30", "30-60"];
+  var BOLT_PIXEL_RATIO = 3;
+  var BOLT_CSS = 24;
+  /* Classic lightning-bolt polygon in a 24×24 box. */
+  var BOLT_PATH = [
+    [15.4, 1.2],
+    [6.0, 13.4],
+    [11.6, 13.4],
+    [8.8, 22.8],
+    [18.6, 10.2],
+    [12.8, 10.2],
+  ];
   var SEV_FILL = {
     Extreme: "rgba(185, 28, 28, 0.28)",
     Severe: "rgba(234, 88, 12, 0.26)",
@@ -156,6 +168,61 @@
         },
       ],
     };
+  }
+
+  function boltImageId(bucket) {
+    return "strike-bolt-" + bucket;
+  }
+
+  function traceBolt(ctx) {
+    ctx.beginPath();
+    for (var i = 0; i < BOLT_PATH.length; i++) {
+      var pt = BOLT_PATH[i];
+      if (i === 0) ctx.moveTo(pt[0], pt[1]);
+      else ctx.lineTo(pt[0], pt[1]);
+    }
+    ctx.closePath();
+  }
+
+  function makeBoltImage(fill, crisp) {
+    var canvas = document.createElement("canvas");
+    canvas.width = BOLT_CSS * BOLT_PIXEL_RATIO;
+    canvas.height = BOLT_CSS * BOLT_PIXEL_RATIO;
+    var ctx = canvas.getContext("2d");
+    ctx.scale(BOLT_PIXEL_RATIO, BOLT_PIXEL_RATIO);
+    ctx.clearRect(0, 0, BOLT_CSS, BOLT_CSS);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    /* Dark halo so bolts stay readable on both the light basemap and radar. */
+    traceBolt(ctx);
+    ctx.strokeStyle = "rgba(10, 14, 20, 0.94)";
+    ctx.lineWidth = crisp ? 3.6 : 3.15;
+    ctx.stroke();
+
+    traceBolt(ctx);
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    if (crisp) {
+      traceBolt(ctx);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+    }
+
+    return ctx.getImageData(0, 0, canvas.width, canvas.height);
+  }
+
+  function registerStrikeIcons(map) {
+    if (!map || !map.addImage) return;
+    AGE_BUCKETS.forEach(function (bucket) {
+      var id = boltImageId(bucket);
+      if (map.hasImage && map.hasImage(id)) return;
+      map.addImage(id, makeBoltImage(AGE_COLOR[bucket], bucket === "0-5"), {
+        pixelRatio: BOLT_PIXEL_RATIO,
+      });
+    });
   }
 
   function flashesFc() {
@@ -339,15 +406,51 @@
         "text-halo-width": 1.6,
       },
     });
+    registerStrikeIcons(map);
     map.addLayer({
       id: "strikes",
-      type: "circle",
+      type: "symbol",
       source: "strikes",
+      layout: {
+        "icon-image": [
+          "match",
+          ["get", "age"],
+          "0-5",
+          "strike-bolt-0-5",
+          "5-15",
+          "strike-bolt-5-15",
+          "15-30",
+          "strike-bolt-15-30",
+          "strike-bolt-30-60",
+        ],
+        "icon-size": [
+          "match",
+          ["get", "age"],
+          "0-5",
+          0.62,
+          "5-15",
+          0.56,
+          "15-30",
+          0.54,
+          0.52,
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-padding": 0,
+        "icon-anchor": "center",
+      },
       paint: {
-        "circle-radius": 4.4,
-        "circle-color": ["get", "color"],
-        "circle-stroke-width": 1.2,
-        "circle-stroke-color": "rgba(255,255,255,0.95)",
+        "icon-opacity": [
+          "match",
+          ["get", "age"],
+          "0-5",
+          1,
+          "5-15",
+          0.94,
+          "15-30",
+          0.88,
+          0.82,
+        ],
       },
     });
     map.addLayer({
