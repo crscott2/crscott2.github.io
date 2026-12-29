@@ -1,7 +1,7 @@
 {
   "name": "GSB",
   "short_name": "GSB",
-  "description": "Great South Bay conditions: buoy, marine forecast, Patchogue tide, radar",
+  "description": "Great South Bay conditions: buoy, marine forecast, Patchogue tide, lightning and radar",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
