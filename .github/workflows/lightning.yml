@@ -2,7 +2,7 @@ name: Fetch GOES-19 lightning
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,19 @@ jobs:
       - name: Fetch lightning snapshot
         run: python3 scripts/fetch_lightning.py
 
-      - name: Commit lightning.json if changed
+      - name: Commit lightning.json to data branch
         run: |
+          cp lightning.json /tmp/lightning.json
+          git reset --hard HEAD
+          git fetch origin data:refs/remotes/origin/data 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/data; then
+            git checkout -B data refs/remotes/origin/data
+          else
+            git checkout --orphan data
+            git rm -rf . >/dev/null 2>&1 || true
+            git clean -fdx >/dev/null 2>&1 || true
+          fi
+          cp /tmp/lightning.json lightning.json
           git add lightning.json
           if git diff --cached --quiet; then
             echo "lightning.json unchanged"
@@ -36,5 +47,4 @@ jobs:
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Update lightning.json from GOES-19 GLM"
-          git pull --rebase origin main
-          git push
+          git push origin HEAD:data

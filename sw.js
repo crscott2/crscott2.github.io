@@ -1,4 +1,4 @@
-const CACHE = "gsb-v48";
+const CACHE = "gsb-v49";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then(() => self.skipWaiting()));
 });
@@ -30,7 +30,8 @@ self.addEventListener("fetch", (e) => {
     h === "openfreemap.org" ||
     h.endsWith(".openfreemap.org") ||
     h === "iastate.edu" ||
-    h.endsWith(".iastate.edu");
+    h.endsWith(".iastate.edu") ||
+    h === "raw.githubusercontent.com";
   const isHtml =
     e.request.mode === "navigate" ||
     u.pathname.endsWith(".html") ||
