@@ -5,13 +5,27 @@
   /* Mouth of Browns River (USGS Brown Creek) at Sayville, NY. */
   var CENTER = [-73.0683, 40.7194];
   var HOME_ZOOM = 6.52;
+  /* Red-free, colorblind-safe age ramp: hue + luminance + size. */
   var AGE_COLOR = {
-    "0-5": "#e11d48",
-    "5-15": "#f97316",
-    "15-30": "#f59e0b",
-    "30-60": "#94a3b8",
+    "0-5": "#FFE600",
+    "5-15": "#00E5FF",
+    "15-30": "#3B82F6",
+    "30-60": "#94A3B8",
+  };
+  var AGE_SIZE = {
+    "0-5": 0.84,
+    "5-15": 0.70,
+    "15-30": 0.58,
+    "30-60": 0.46,
+  };
+  var AGE_OPACITY = {
+    "0-5": 1,
+    "5-15": 0.96,
+    "15-30": 0.90,
+    "30-60": 0.82,
   };
   var AGE_BUCKETS = ["0-5", "5-15", "15-30", "30-60"];
+  var BOLT_OUTLINE = "#0F172A";
   var BOLT_PIXEL_RATIO = 3;
   var BOLT_CSS = 24;
   /* Classic lightning-bolt polygon in a 24×24 box. */
@@ -195,22 +209,15 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
-    /* Dark halo so bolts stay readable on both the light basemap and radar. */
+    /* Strong dark outline so every band stays readable on Positron and radar. */
     traceBolt(ctx);
-    ctx.strokeStyle = "rgba(10, 14, 20, 0.94)";
-    ctx.lineWidth = crisp ? 3.6 : 3.15;
+    ctx.strokeStyle = BOLT_OUTLINE;
+    ctx.lineWidth = crisp ? 3.8 : 3.35;
     ctx.stroke();
 
     traceBolt(ctx);
     ctx.fillStyle = fill;
     ctx.fill();
-
-    if (crisp) {
-      traceBolt(ctx);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-    }
 
     return ctx.getImageData(0, 0, canvas.width, canvas.height);
   }
@@ -428,12 +435,12 @@
           "match",
           ["get", "age"],
           "0-5",
-          0.62,
+          AGE_SIZE["0-5"],
           "5-15",
-          0.56,
+          AGE_SIZE["5-15"],
           "15-30",
-          0.54,
-          0.52,
+          AGE_SIZE["15-30"],
+          AGE_SIZE["30-60"],
         ],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
@@ -445,12 +452,12 @@
           "match",
           ["get", "age"],
           "0-5",
-          1,
+          AGE_OPACITY["0-5"],
           "5-15",
-          0.94,
+          AGE_OPACITY["5-15"],
           "15-30",
-          0.88,
-          0.82,
+          AGE_OPACITY["15-30"],
+          AGE_OPACITY["30-60"],
         ],
       },
     });

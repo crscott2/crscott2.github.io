@@ -174,18 +174,31 @@
     .lr-zoom button + button { border-top: 1.5px solid #1c1c1c; font-size: 20px; }
     .lr-legend {
       left: 8px; bottom: 8px;
-      display: flex; align-items: center; gap: 5px;
-      height: 30px; padding: 0 8px;
-      background: #fff; border: 1.5px solid #1c1c1c; border-radius: 8px;
-      color: #1a2230; font-size: 9.5px; font-weight: 700; letter-spacing: .02em;
-      white-space: nowrap; max-width: calc(100% - 56px); overflow: hidden;
+      display: flex; flex-direction: column; align-items: stretch; gap: 5px;
+      padding: 8px 10px 9px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(248, 250, 252, 0.32);
+      border-radius: 8px;
+      color: #F8FAFC;
+      font-size: 12px; font-weight: 700; letter-spacing: .02em;
+      white-space: nowrap; max-width: calc(100% - 56px);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.38);
     }
-    .lr-legend b { font-weight: 800; letter-spacing: .06em; margin-right: 1px; }
+    .lr-legend b {
+      font-weight: 800; letter-spacing: .08em; font-size: 11px;
+      color: #F8FAFC; margin: 0 0 1px;
+    }
+    .lr-legend-row {
+      display: flex; align-items: center; gap: 7px;
+      min-height: 18px; color: #F8FAFC;
+    }
     .lr-bolt {
-      width: 8px; height: 11px; display: inline-block; flex: 0 0 auto;
-      vertical-align: -1px;
+      display: inline-block; flex: 0 0 auto;
     }
-    .lr-bolt.fresh { width: 9px; height: 12px; }
+    .lr-bolt.age-0-5 { width: 16px; height: 20px; }
+    .lr-bolt.age-5-15 { width: 13px; height: 17px; }
+    .lr-bolt.age-15-30 { width: 11px; height: 14px; }
+    .lr-bolt.age-30-60 { width: 9px; height: 12px; }
     .lr-recenter {
       right: 8px; bottom: 8px;
       width: 32px; height: 32px; padding: 0; margin: 0;
@@ -458,7 +471,7 @@
   </header>
   <div id="root">Loading…</div>
   <p class="hint" id="install">On iPhone: Share → Add to Home Screen. Then open it from the icon, not Safari.</p>
-  <div class="app-version" id="app-version">v45</div>
+  <div class="app-version" id="app-version">v46</div>
   <script src="vendor/maplibre-gl-csp.js"></script>
   <script src="app.js"></script>
   <script src="lightning-radar.js"></script>
@@ -701,11 +714,10 @@
             </div>
             <div class="lr-ctl lr-legend">
               <b>AGE</b>
-              <svg class="lr-bolt fresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#e11d48" stroke="#12161c" stroke-width="1.7" stroke-linejoin="round"/></svg><span>0–5</span>
-              <svg class="lr-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#f97316" stroke="#12161c" stroke-width="1.6" stroke-linejoin="round"/></svg><span>5–15</span>
-              <svg class="lr-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#f59e0b" stroke="#12161c" stroke-width="1.6" stroke-linejoin="round"/></svg><span>15–30</span>
-              <svg class="lr-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#94a3b8" stroke="#12161c" stroke-width="1.6" stroke-linejoin="round"/></svg><span>30–60</span>
-              <span>min</span>
+              <div class="lr-legend-row"><svg class="lr-bolt age-0-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#FFE600" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/></svg><span>0–5m</span></div>
+              <div class="lr-legend-row"><svg class="lr-bolt age-5-15" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#00E5FF" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/></svg><span>5–15m</span></div>
+              <div class="lr-legend-row"><svg class="lr-bolt age-15-30" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#3B82F6" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/></svg><span>15–30m</span></div>
+              <div class="lr-legend-row"><svg class="lr-bolt age-30-60" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 1.2 6 13.4h5.6L8.8 22.8 18.6 10.2h-5.8Z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/></svg><span>30–60m</span></div>
             </div>
             <button type="button" class="lr-ctl lr-recenter" id="lr-recenter" aria-label="Recenter on Browns River, Sayville" title="Browns River, Sayville">
               <svg viewBox="0 0 24 24" fill="none" stroke="#1a2230" stroke-width="2">
