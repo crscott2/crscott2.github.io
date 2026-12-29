@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  var CENTER = [-73.0151, 40.7654];
+  /* Mouth of Browns River (USGS Brown Creek) at Sayville, NY. */
+  var CENTER = [-73.0683, 40.7194];
   var HOME_ZOOM = 6.52;
   var AGE_COLOR = {
     "0-5": "#e11d48",
